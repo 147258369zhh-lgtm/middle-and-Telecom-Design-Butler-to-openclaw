@@ -1,0 +1,11 @@
+{
+  "app_id": "gotongx.video_editor",
+  "instance_id": "inst_77x8p1",
+  "instance_label": "核心视频剪辑器工程#01",
+  "node_type": "native_host",
+  "status": "online",
+  "protocol_version": "1.0",
+  "sdk_version": "1.2.0",
+  "lease_ttl_ms": 15000,
+  "actions_version": "v1_checksum_8fx8"
+}

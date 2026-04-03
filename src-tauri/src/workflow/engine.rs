@@ -299,7 +299,7 @@ impl WorkflowEngine {
     async fn execute_agent_node(
         node: &WorkflowNode,
         context: &Value,
-        _app_handle: &AppHandle,
+        app_handle: &AppHandle,
     ) -> Result<Value, String> {
         let prompt = node.config.prompt.as_deref().unwrap_or("Execute this task");
 
@@ -310,13 +310,51 @@ impl WorkflowEngine {
             format!("{}\n\n前置节点输出:\n{}", prompt, serde_json::to_string_pretty(context).unwrap_or_default())
         };
 
-        // P0: Agent node returns a structured result with the prompt.
-        // Full agent integration (calling the LLM via ai::chat_with_ai) will be done in P1.
+        crate::app_log!("WORKFLOW", "Executing Agent Node '{}' (Routing through Bus if online)...", node.name);
+
+        // --- PHASE 4: BUS HIJACK ---
+        if let Some(bus) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+            let bus_result = crate::gotongx_bus::agent_bridge::call_agent_gateway(
+                &bus, 
+                full_prompt.clone(), 
+                Some("你是一个工作流 Agent 节点，请根据上下文内容和指令完成任务。".into()), 
+                None
+            ).await;
+
+            if let Ok(res) = bus_result {
+                crate::app_log!("WORKFLOW", "🚀 BUS-ROUTED Success: Agent Gateway handled the workflow node.");
+                return Ok(json!({
+                    "status": "success",
+                    "output": res,
+                    "node_name": node.name,
+                    "engine": "gotongx_bus_gateway"
+                }));
+            }
+        }
+
+        // Fallback: Local AI chat
+        crate::app_log!("WORKFLOW", "  Bus routing skipped or failed, falling back to local AI chat...");
+        
+        let pool = app_handle.state::<crate::db::DbPool>();
+        let chat_req = crate::ai::ChatWithAiRequest {
+            prompt: full_prompt,
+            system_prompt: Some("你是一个工作流 Agent 节点，请根据上下文内容和指令完成任务。".into()),
+            model_override: None,
+            history: None,
+            module: Some("workflow".into()),
+        };
+
+        let result = crate::ai::chat_with_ai(
+            app_handle.state::<crate::gotongx_bus::server::ServerState>(),
+            pool,
+            chat_req
+        ).await?;
+
         Ok(json!({
-            "status": "agent_executed",
-            "prompt": full_prompt,
+            "status": "success",
+            "output": result,
             "node_name": node.name,
-            "note": "Agent LLM integration will be completed in P1 phase",
+            "engine": "local_ai"
         }))
     }
 

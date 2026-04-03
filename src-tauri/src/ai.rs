@@ -3,6 +3,8 @@ use crate::{app_log, app_error};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use tauri::State;
+use crate::gotongx_bus::server::ServerState;
+use crate::gotongx_bus::agent_bridge::call_agent_gateway;
 
 #[derive(Debug, Serialize, Deserialize, sqlx::FromRow, Clone)]
 pub struct AiConfig {
@@ -208,8 +210,29 @@ pub async fn resolve_ai_config(
 }
 
 #[tauri::command]
-pub async fn chat_with_ai(pool: State<'_, DbPool>, req: ChatRequest) -> Result<String, String> {
+pub async fn chat_with_ai(
+    pool: State<'_, DbPool>, 
+    bus_state: State<'_, ServerState>,
+    req: ChatRequest
+) -> Result<String, String> {
     crate::logger::log_separator("AI CHAT REQUEST");
+
+    // --- PHASE 4: GO-TONGX BUS HIJACK (Agentic Middleware) ---
+    // If an agent gateway is online, try routing there first.
+    let bus_result = call_agent_gateway(
+        &bus_state, 
+        req.prompt.clone(), 
+        req.system_prompt.clone(), 
+        req.model_override.clone()
+    ).await;
+
+    if let Ok(res) = bus_result {
+        app_log!("AI", "🚀 BUS-ROUTED Success: Agent Gateway handled the request.");
+        return Ok(res);
+    } else {
+        app_log!("AI", "ℹ️ BUS-SKIP: No gateway or error ({:?}), falling back to local HTTP.", bus_result.err());
+    }
+
     app_log!("AI", "chat_with_ai: module={:?} prompt_len={} images={} model_override={:?}",
              req.module, req.prompt.len(), req.images.as_ref().map_or(0, |v| v.len()), req.model_override);
     // 模块级引擎路由：优先查找模块指定的引擎，否则回退到第一个激活引擎
@@ -506,10 +529,27 @@ pub async fn chat_with_ai(pool: State<'_, DbPool>, req: ChatRequest) -> Result<S
 }
 
 #[tauri::command]
-pub async fn chat_with_ai_config(payload: ChatWithConfigRequest) -> Result<String, String> {
+pub async fn chat_with_ai_config(
+    bus_state: State<'_, ServerState>,
+    payload: ChatWithConfigRequest
+) -> Result<String, String> {
     let cfg = payload.config;
     let req = payload.req;
     crate::logger::log_separator("AI CHAT (CONFIG OVERRIDE)");
+
+    // --- PHASE 4: BUS HIJACK ---
+    let bus_result = call_agent_gateway(
+        &bus_state, 
+        req.prompt.clone(), 
+        req.system_prompt.clone(), 
+        req.model_override.clone().or(Some(cfg.model_name.clone()))
+    ).await;
+
+    if let Ok(res) = bus_result {
+        app_log!("AI", "🚀 BUS-ROUTED Success (Config Override): Agent Gateway handled the request.");
+        return Ok(res);
+    }
+
     app_log!("AI", "chat_with_ai_config: provider='{}' model='{}' prompt_len={}", cfg.provider, cfg.model_name, req.prompt.len());
 
     let mut url = cfg

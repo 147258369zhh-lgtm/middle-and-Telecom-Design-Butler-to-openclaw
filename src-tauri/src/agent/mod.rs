@@ -57,7 +57,12 @@ pub async fn agent_run(
 
     let router = model_router::ModelRouter::new(llm_config);
     let agent_config = router.for_agent();
-    let llm = llm_client::LlmClient::new(agent_config)?;
+    let mut llm = llm_client::LlmClient::new(agent_config)?;
+    
+    // Inject Bus State for middleware routing
+    if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+        llm = llm.with_bus(state);
+    }
 
     let tools = tool_runtime::get_builtin_tools();
     let ctx = context::ContextManager::new(tools);
@@ -108,7 +113,12 @@ pub async fn agent_run_workflow(
 
     let llm_config = get_llm_config(pool_ref, model_config_id.as_deref()).await?;
     let router = model_router::ModelRouter::new(llm_config);
-    let llm = llm_client::LlmClient::new(router.for_agent())?;
+    let mut llm = llm_client::LlmClient::new(router.for_agent())?;
+
+    // Inject Bus State for middleware routing
+    if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+        llm = llm.with_bus(state);
+    }
 
     let tools = tool_runtime::get_builtin_tools();
     let ctx = context::ContextManager::new(tools);
@@ -209,8 +219,13 @@ pub async fn agent_create_blueprint(
     let llm_config = get_llm_config(pool_ref, None).await?;
     app_log!("AGENT", "  LLM config: model='{}' endpoint='{}'", llm_config.model_name, crate::logger::safe_truncate(&llm_config.endpoint, 80));
     let router = model_router::ModelRouter::new(llm_config);
-    let llm = llm_client::LlmClient::new(router.for_blueprint())?;
-    app_log!("AGENT", "  LLM client ready, starting 3-phase generation...");
+    let mut llm = llm_client::LlmClient::new(router.for_blueprint())?;
+
+    // Inject Bus State for middleware routing
+    if let Some(state) = _app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+        llm = llm.with_bus(state);
+    }
+    app_log!("AGENT", "  LLM client ready (Bus Hijack active if gateway online), starting 3-phase generation...");
 
     let result = blueprint_engine::generate_blueprint(&description, &llm, pool_ref).await;
     match &result {
@@ -302,7 +317,12 @@ pub async fn agent_test_blueprint(
     // Execute via workflow runtime (same path as production — SSOT)
     let llm_config = get_llm_config(pool_ref, None).await?;
     let router = model_router::ModelRouter::new(llm_config);
-    let llm = llm_client::LlmClient::new(router.for_agent())?;
+    let mut llm = llm_client::LlmClient::new(router.for_agent())?;
+
+    // Inject Bus State for middleware routing
+    if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+        llm = llm.with_bus(state);
+    }
     let tools = tool_runtime::get_builtin_tools();
     let ctx = context::ContextManager::new(tools);
     let resume_registry = human_layer::recovery_bridge::new_registry();

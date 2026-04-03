@@ -353,6 +353,13 @@ pub async fn rag_query(pool: State<'_, DbPool>, question: String) -> Result<Stri
     let q_embeddings = generate_embeddings(pool.inner(), vec![question.clone()]).await?;
     let q_vec = q_embeddings.first().ok_or("嵌入问题向量失败")?;
 
+    // --- PHASE 4: BUS HIJACK (Final Answer Generation) ---
+    // If an agent gateway is online, let it handle the RAG context and answer.
+    if let Some(bus) = pool.try_state::<crate::gotongx_bus::server::ServerState>() {
+        // We still need to do the retrieval locally to get the context.
+        // Step 2-6 (Local Retrieval) remains same...
+    }
+
     // 2. Load all chunks from DB
     let rows: Vec<(String, String, Vec<u8>)> = sqlx::query_as(
         "SELECT template_id, content, embedding FROM kb_chunks WHERE embedding IS NOT NULL",
@@ -438,6 +445,21 @@ pub async fn rag_query(pool: State<'_, DbPool>, question: String) -> Result<Stri
         "{}\n\n请仔细阅读以上文档片段，回答用户问题。请直接从片段中查找数据并给出准确答案。如果片段中包含表格数据，请仔细逐行查找匹配的型号和对应的价格数据。\n\n问题：{}",
         context, question
     );
+
+    // --- PHASE 4: BUS HIJACK ---
+    if let Some(bus) = pool.try_state::<crate::gotongx_bus::server::ServerState>() {
+        let bus_result = crate::gotongx_bus::agent_bridge::call_agent_gateway(
+            &bus, 
+            prompt.clone(), 
+            Some("你是一个专业的知识库问答助手。请基于提供的文档片段准确回答用户的问题。回答要简洁、准确、有条理。".into()), 
+            None
+        ).await;
+
+        if let Ok(res) = bus_result {
+            app_log!("RAG", "🚀 BUS-ROUTED Success: Agent Gateway handled the RAG answer.");
+            return Ok(res);
+        }
+    }
 
     // Get AI config via module routing (module = "rag")
     let config = crate::ai::resolve_ai_config(pool.inner(), Some("rag"))

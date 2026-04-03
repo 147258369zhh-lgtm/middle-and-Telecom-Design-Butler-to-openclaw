@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
+import { startGotongxBridge } from "./gotongx-sdk/client";
 import { Sidebar } from "./components/Sidebar";
 import { ProjectCard } from "./components/ProjectCard";
 import { CreateProjectModal } from "./components/CreateProjectModal";
@@ -16,6 +17,7 @@ import { AiChatSidebar } from "./components/AiChatSidebar";
 import { TravelManager } from "./components/TravelManager";
 import { GridOverlay } from "./components/GridOverlay";
 import { Suspense, lazy } from "react";
+import { GotongxDashboard } from "./components/gotongx/GotongxDashboard";
 
 const AIHub = lazy(() => import("./components/AIHub"));
 
@@ -63,6 +65,15 @@ function App() {
   useEffect(() => {
     logger.info('App', '=== Frontend App Mounted ===');
     fetchProjects();
+
+    // Start isolated GO-TONGX client SDK to act as an edge UI node
+    const instanceId = "ui_client_" + Math.random().toString(36).substr(2, 9);
+    startGotongxBridge(
+      "ws://127.0.0.1:9966/v1/bus",
+      "dev_token_x99",
+      "project_designer",
+      instanceId
+    );
   }, []);
 
   const filteredProjects = useMemo(
@@ -402,6 +413,10 @@ function App() {
             <PluginManager />
           ) : activeTab === "settings" ? (
             <SettingsManager />
+          ) : activeTab === "gotongx" ? (
+            <div style={{ flex: 1, padding: 32, display: "flex" }}>
+              <GotongxDashboard />
+            </div>
           ) : (
             <div
               style={{

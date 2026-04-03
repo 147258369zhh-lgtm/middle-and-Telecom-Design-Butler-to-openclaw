@@ -1,0 +1,12 @@
+{
+  "event_id": "evt_99118",
+  "event_scope": "domain",
+  "event_type": "domain.task_progress",
+  "source_app": "gotongx.video_editor",
+  "timestamp": 1712160012,
+  "trace_id": "tr_1120_xx",
+  "payload": {
+    "task_id": "task_11",
+    "progress": 55
+  }
+}

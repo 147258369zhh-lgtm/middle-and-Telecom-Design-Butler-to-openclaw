@@ -4,11 +4,13 @@ use crate::models::{Project, ProjectFile};
 use std::fs;
 use std::path::Path;
 use tauri::State;
+use crate::gotongx_bus::server::ServerState;
 use uuid::Uuid;
 
 #[tauri::command]
 pub async fn create_project(
     pool: State<'_, DbPool>,
+    bus: State<'_, ServerState>,
     name: String,
     number: Option<String>,
     city: Option<String>,
@@ -54,21 +56,15 @@ pub async fn create_project(
         .await
         .map_err(|e| e.to_string())?;
 
-    app_log!("CMD", "create_project OK: id={}", id);
-    Ok(Project {
-        id,
-        name,
-        number,
-        city,
-        project_type,
-        created_at: chrono::Utc::now().to_rfc3339(),
-        path: path_str,
-        remarks,
-        last_opened_at: None,
-        stage: "立项".to_string(),
         summary: None,
         ai_profile: None,
-    })
+    };
+
+    // --- PHASE 6: BUS BROADCAST ---
+    bus.broadcast_event("project.created", serde_json::to_value(&project).unwrap_or(serde_json::Value::Null));
+
+    app_log!("CMD", "create_project OK: id={}", id);
+    Ok(project)
 }
 
 #[tauri::command]
@@ -131,6 +127,7 @@ pub async fn open_project(pool: State<'_, DbPool>, id: String) -> Result<(), Str
 #[tauri::command]
 pub async fn import_files(
     pool: State<'_, DbPool>,
+    bus: State<'_, ServerState>,
     project_id: String,
     source_paths: Vec<String>,
     category: String,
@@ -216,6 +213,16 @@ pub async fn import_files(
     }
 
     app_log!("CMD", "import_files OK: {} files imported", imported_files.len());
+
+    // --- PHASE 6: BUS BROADCAST ---
+    if !imported_files.is_empty() {
+        bus.broadcast_event("file.imported", serde_json::json!({
+            "project_id": project_id,
+            "files": imported_files.iter().map(|f| &f.name).collect::<Vec<_>>(),
+            "count": imported_files.len()
+        }));
+    }
+
     Ok(imported_files)
 }
 

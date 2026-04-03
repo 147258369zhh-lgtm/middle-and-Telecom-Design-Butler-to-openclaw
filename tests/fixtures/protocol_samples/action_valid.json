@@ -1,0 +1,11 @@
+{
+  "action_name": "export_timeline",
+  "description": "进行系统标准的音视频整合导出",
+  "input_schema": { "type": "object" },
+  "output_schema": { "type": "object" },
+  "risk_level": "medium",
+  "confirmation_mode": "user_required",
+  "supports_cancel": true,
+  "supports_stream": false,
+  "timeout_hint_ms": 600000
+}

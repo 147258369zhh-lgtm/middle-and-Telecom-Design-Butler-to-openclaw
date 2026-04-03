@@ -12,6 +12,7 @@ use crate::app_log;
 pub struct LlmClient {
     client: reqwest::Client,
     config: LlmConfig,
+    pub bus_state: Option<tauri::State<'static, crate::gotongx_bus::server::ServerState>>,
 }
 
 impl LlmClient {
@@ -22,7 +23,13 @@ impl LlmClient {
             .pool_max_idle_per_host(4)
             .build()
             .map_err(|e| format!("HTTP client build error: {e}"))?;
-        Ok(Self { client, config })
+        Ok(Self { client, config, bus_state: None })
+    }
+
+    /// Attach Bus State for middleware routing
+    pub fn with_bus(mut self, state: tauri::State<'static, crate::gotongx_bus::server::ServerState>) -> Self {
+        self.bus_state = Some(state);
+        self
     }
 
     // ─── Core: Chat with Tools ────────────────────────────────────
@@ -129,6 +136,35 @@ impl LlmClient {
     }
 
     async fn raw_request(&self, payload: Value) -> Result<Value, String> {
+        // --- PHASE 4: GO-TONGX BUS AGENT HIJACK ---
+        if let Some(bus) = &self.bus_state {
+            let prompt = payload["messages"].as_array()
+                .and_then(|a| a.last())
+                .and_then(|m| m["content"].as_str())
+                .unwrap_or("").to_string();
+            
+            let system = payload["messages"].as_array()
+                .and_then(|a| a.first())
+                .and_then(|m| if m["role"] == "system" { m["content"].as_str() } else { None });
+
+            let bus_result = crate::gotongx_bus::agent_bridge::call_agent_gateway(
+                bus, 
+                prompt, 
+                system.map(|s| s.to_string()), 
+                self.config.model_name.clone().into()
+            ).await;
+
+            if let Ok(res) = bus_result {
+                app_log!("LLM", "🚀 BUS-ROUTED: Agent task redirected to Bus Gateway.");
+                return Ok(json!({
+                    "choices": [{
+                        "message": { "role": "assistant", "content": res },
+                        "finish_reason": "stop"
+                    }]
+                }));
+            }
+        }
+
         let mut req = self.client.post(&self.config.endpoint).json(&payload);
         if !self.config.api_key.is_empty() {
             req = req.header("Authorization", format!("Bearer {}", self.config.api_key));

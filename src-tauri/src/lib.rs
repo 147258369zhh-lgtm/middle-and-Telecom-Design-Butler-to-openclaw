@@ -12,6 +12,7 @@ pub mod tools;
 pub mod utils;
 mod token_usage;
 mod workflow;
+pub mod gotongx_bus;
 
 use std::path::PathBuf;
 use tauri::Manager;
@@ -103,6 +104,15 @@ pub fn run() {
                 app_log!("APP", "Initializing MCP Client Manager...");
                 let mcp_manager = mcp::client::McpClientManager::new();
                 app_log!("APP", "MCP Client Manager initialized");
+
+                // Initialize Central Command Bus
+                app_log!("APP", "Starting GO-TONGX Core Bus...");
+                let app_handle_for_bus = handle.clone();
+                tauri::async_runtime::spawn(async move {
+                    if let Err(e) = gotongx_bus::server::run_bus_server(9966, "dev_token_x99".to_string(), app_handle_for_bus).await {
+                        logger::error("BUS", &format!("GO-TONGX Bus failed to start: {}", e));
+                    }
+                });
 
                 handle.manage(pool);
                 handle.manage(mcp_manager);
@@ -270,7 +280,10 @@ pub fn run() {
             plugin_registry::registry_translate_batch,
             // ── Token Usage Tracking ──
             token_usage::get_token_stats,
-            token_usage::clear_token_stats
+            token_usage::clear_token_stats,
+            gotongx_bus::commands::bus_get_nodes,
+            gotongx_bus::commands::bus_get_logs,
+            gotongx_bus::commands::bus_get_tasks,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -1,0 +1,1034 @@
+    Checking app v0.1.0 (H:\project\混合平台\research\-\src-tauri)
+warning: unused imports: `ensure_schema` and `list_pending_interventions`
+  --> src\agent\human_layer\mod.rs:18:32
+   |
+18 | pub use intervention_manager::{ensure_schema, list_pending_interventions};
+   |                                ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `crate::agent::types::*`
+ --> src\agent\tool_platform\registry.rs:1:5
+  |
+1 | use crate::agent::types::*;
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::agent::types::*`
+ --> src\agent\tool_platform\policy.rs:1:5
+  |
+1 | use crate::agent::types::*;
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::app_log`
+ --> src\agent\tool_platform\policy.rs:3:5
+  |
+3 | use crate::app_log;
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `Value`
+ --> src\agent\template_matcher.rs:3:24
+  |
+3 | use serde_json::{json, Value};
+  |                        ^^^^^
+
+warning: unused imports: `Value` and `json`
+ --> src\agent\constraint_extractor.rs:3:18
+  |
+3 | use serde_json::{json, Value};
+  |                  ^^^^  ^^^^^
+
+warning: unused import: `warn`
+ --> src\utils\office_converter.rs:4:21
+  |
+4 | use tracing::{info, warn, error};
+  |                     ^^^^
+
+warning: unused import: `serde_json::Value`
+ --> src\workflow\experience.rs:7:5
+  |
+7 | use serde_json::Value;
+  |     ^^^^^^^^^^^^^^^^^
+
+warning: unreachable pattern
+    --> src\agent\tool_runtime.rs:2034:58
+     |
+ 542 |         "browser_open" | "browser_fill" | "browser_click" | "browser_extract"
+     |                                           --------------- matches all the relevant values
+...
+2034 |         "browser_fill_input" | "browser_select_option" | "browser_click" |
+     |                                                          ^^^^^^^^^^^^^^^ no value can reach this
+     |
+     = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src\workflow\engine.rs:274:25
+    |
+274 |                     let mut retried = false;
+    |                         ----^^^^^^^
+    |                         |
+    |                         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Manager`
+ --> src\mcp\commands.rs:4:13
+  |
+4 | use tauri::{Manager, State};
+  |             ^^^^^^^
+
+warning: unused variable: `elapsed`
+  --> src\agent\react_loop.rs:42:17
+   |
+42 |             let elapsed = session_start.elapsed().as_millis() as u64;
+   |                 ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_elapsed`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `analysis`
+    --> src\agent\tool_runtime.rs:1156:17
+     |
+1156 |             let analysis = arguments["analysis"].as_str().ok_or("excel_analyze: missing analysis")?;
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_analysis`
+
+warning: unused variable: `merge_type`
+    --> src\agent\tool_runtime.rs:1208:17
+     |
+1208 |             let merge_type = arguments["merge_type"].as_str().unwrap_or("concat");
+     |                 ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_merge_type`
+
+warning: unused variable: `tool_list`
+  --> src\agent\blueprint_engine.rs:71:5
+   |
+71 |     tool_list: &str,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tool_list`
+
+warning: unused variable: `intent`
+   --> src\agent\blueprint_engine.rs:128:5
+    |
+128 |     intent: &str,
+    |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_intent`
+
+warning: unused variable: `fail`
+   --> src\agent\tool_platform\registry.rs:172:47
+    |
+172 |     rows.into_iter().map(|(name, total, succ, fail, lat, manual, hrr, flag)| {
+    |                                               ^^^^ help: if this is intentional, prefix it with an underscore: `_fail`
+
+warning: unused variable: `required_bp_count`
+   --> src\agent\ssot_validator.rs:102:9
+    |
+102 |     let required_bp_count = bp_steps.iter().filter(|s| !s.optional).count();
+    |         ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_required_bp_count`
+
+warning: unused variable: `completed_count`
+   --> src\agent\ssot_validator.rs:103:9
+    |
+103 |     let completed_count = run_nodes.iter()
+    |         ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_completed_count`
+
+warning: unused variable: `desc`
+   --> src\agent\ssot_validator.rs:340:32
+    |
+340 |     for (seq, (_, kind, actor, desc, payload_str, success_str, _, ts)) in rows.into_iter().enumerate() {
+    |                                ^^^^ help: if this is intentional, prefix it with an underscore: `_desc`
+
+warning: unused variable: `constraints`
+   --> src\agent\template_matcher.rs:343:9
+    |
+343 |     let constraints = &template_match.constraints;
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_constraints`
+
+warning: unused variable: `has_fill`
+  --> src\agent\constraint_extractor.rs:84:9
+   |
+84 |     let has_fill = desc.contains("填充") || desc.contains("填入") || desc.contains("写入");
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_has_fill`
+
+warning: unused variable: `app_handle`
+  --> src\workflow\mod.rs:67:5
+   |
+67 |     app_handle: AppHandle,
+   |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_app_handle`
+
+warning: associated function `assistant_text` is never used
+  --> src\agent\types.rs:71:12
+   |
+64 | impl Message {
+   | ------------ associated function in this implementation
+...
+71 |     pub fn assistant_text(content: impl Into<String>) -> Self {
+   |            ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `duration_ms` is never read
+   --> src\agent\types.rs:150:9
+    |
+145 | pub struct ToolResult {
+    |            ---------- field in this struct
+...
+150 |     pub duration_ms: u64,
+    |         ^^^^^^^^^^^
+    |
+    = note: `ToolResult` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `project_id`, `task_id`, `enabled_tools`, `context_files`, and `triggered_by` are never read
+   --> src\agent\types.rs:161:9
+    |
+157 | pub struct AgentRunRequest {
+    |            --------------- fields in this struct
+...
+161 |     pub project_id: Option<String>,
+    |         ^^^^^^^^^^
+...
+165 |     pub task_id: Option<String>,
+    |         ^^^^^^^
+166 |     pub enabled_tools: Option<Vec<String>>,
+    |         ^^^^^^^^^^^^^
+167 |     pub context_files: Option<Vec<String>>,
+    |         ^^^^^^^^^^^^^
+168 |     pub triggered_by: Option<String>,
+    |         ^^^^^^^^^^^^
+    |
+    = note: `AgentRunRequest` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: struct `Run` is never constructed
+   --> src\agent\types.rs:274:12
+    |
+274 | pub struct Run {
+    |            ^^^
+
+warning: associated items `new`, `new_from_blueprint`, and `record_tool` are never used
+   --> src\agent\types.rs:292:12
+    |
+291 | impl Run {
+    | -------- associated items in this implementation
+292 |     pub fn new(goal: &str, max_rounds: u32) -> Self {
+    |            ^^^
+...
+309 |     pub fn new_from_blueprint(goal: &str, max_rounds: u32, bp: &BlueprintInfo) -> Self {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+315 |     pub fn record_tool(&mut self, name: &str) {
+    |            ^^^^^^^^^^^
+
+warning: enum `RunEvent` is never used
+   --> src\agent\types.rs:363:10
+    |
+363 | pub enum RunEvent {
+    |          ^^^^^^^^
+
+warning: enum `StopReason` is never used
+   --> src\agent\types.rs:379:10
+    |
+379 | pub enum StopReason {
+    |          ^^^^^^^^^^
+
+warning: struct `StopDecision` is never constructed
+   --> src\agent\types.rs:391:12
+    |
+391 | pub struct StopDecision {
+    |            ^^^^^^^^^^^^
+
+warning: associated functions `keep_going` and `stop` are never used
+   --> src\agent\types.rs:398:12
+    |
+397 | impl StopDecision {
+    | ----------------- associated functions in this implementation
+398 |     pub fn keep_going() -> Self {
+    |            ^^^^^^^^^^
+...
+401 |     pub fn stop(reason: StopReason, msg: impl Into<String>) -> Self {
+    |            ^^^^
+
+warning: struct `PlanState` is never constructed
+   --> src\agent\types.rs:409:12
+    |
+409 | pub struct PlanState {
+    |            ^^^^^^^^^
+
+warning: associated items `new` and `mark_done` are never used
+   --> src\agent\types.rs:418:12
+    |
+417 | impl PlanState {
+    | -------------- associated items in this implementation
+418 |     pub fn new(goal: &str) -> Self {
+    |            ^^^
+...
+427 |     pub fn mark_done(&mut self, step: impl Into<String>) {
+    |            ^^^^^^^^^
+
+warning: struct `RunBudget` is never constructed
+   --> src\agent\types.rs:475:12
+    |
+475 | pub struct RunBudget {
+    |            ^^^^^^^^^
+
+warning: associated function `new` is never used
+   --> src\agent\types.rs:552:12
+    |
+551 | impl ActionTrace {
+    | ---------------- associated function in this implementation
+552 |     pub fn new(
+    |            ^^^
+
+warning: struct `HumanTeachingSession` is never constructed
+   --> src\agent\types.rs:584:12
+    |
+584 | pub struct HumanTeachingSession {
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ReusablePattern` is never constructed
+   --> src\agent\types.rs:602:12
+    |
+602 | pub struct ReusablePattern {
+    |            ^^^^^^^^^^^^^^^
+
+warning: enum `CorrectionReasonCode` is never used
+   --> src\agent\types.rs:634:10
+    |
+634 | pub enum CorrectionReasonCode {
+    |          ^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `ResumeMode` is never used
+   --> src\agent\types.rs:650:10
+    |
+650 | pub enum ResumeMode {
+    |          ^^^^^^^^^^
+
+warning: struct `HumanCorrectionRecord` is never constructed
+   --> src\agent\types.rs:660:12
+    |
+660 | pub struct HumanCorrectionRecord {
+    |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `is_teaching` and `is_correction` are never used
+   --> src\agent\types.rs:679:12
+    |
+678 | impl HumanGateType {
+    | ------------------ methods in this implementation
+679 |     pub fn is_teaching(&self) -> bool {
+    |            ^^^^^^^^^^^
+...
+682 |     pub fn is_correction(&self) -> bool {
+    |            ^^^^^^^^^^^^^
+
+warning: struct `AssetRevisionCandidate` is never constructed
+   --> src\agent\types.rs:714:12
+    |
+714 | pub struct AssetRevisionCandidate {
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `BlueprintDefinition` is never constructed
+   --> src\agent\types.rs:742:12
+    |
+742 | pub struct BlueprintDefinition {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `version_id`, `from_blueprint_info`, and `fork_from_correction` are never used
+   --> src\agent\types.rs:787:12
+    |
+785 | impl BlueprintDefinition {
+    | ------------------------ associated items in this implementation
+786 |     /// Compute the canonical reference key for this asset version.
+787 |     pub fn version_id(&self) -> String {
+    |            ^^^^^^^^^^
+...
+792 |     pub fn from_blueprint_info(bp: &BlueprintInfo) -> Self {
+    |            ^^^^^^^^^^^^^^^^^^^
+...
+821 |     pub fn fork_from_correction(
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: field `done_spec` is never read
+    --> src\agent\types.rs:1035:9
+     |
+1032 | pub struct TemplateMatch {
+     |            ------------- field in this struct
+...
+1035 |     pub done_spec: DoneSpec,
+     |         ^^^^^^^^^
+     |
+     = note: `TemplateMatch` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `finish_reason` is never read
+   --> src\agent\llm_client.rs:162:9
+    |
+159 | pub struct LlmChatResponse {
+    |            --------------- field in this struct
+...
+162 |     pub finish_reason: String,
+    |         ^^^^^^^^^^^^^
+
+warning: method `to_message` is never used
+   --> src\agent\llm_client.rs:182:12
+    |
+165 | impl LlmChatResponse {
+    | -------------------- method in this implementation
+...
+182 |     pub fn to_message(&self) -> Message {
+    |            ^^^^^^^^^^
+
+warning: struct `StopJudge` is never constructed
+  --> src\agent\stop_judge.rs:12:12
+   |
+12 | pub struct StopJudge {
+   |            ^^^^^^^^^
+
+warning: associated items `new`, `with_defaults`, `check_before_round`, `record_tool_results`, and `needs_human` are never used
+   --> src\agent\stop_judge.rs:19:12
+    |
+ 18 | impl StopJudge {
+    | -------------- associated items in this implementation
+ 19 |     pub fn new(budget: RunBudget) -> Self {
+    |            ^^^
+...
+ 27 |     pub fn with_defaults() -> Self {
+    |            ^^^^^^^^^^^^^
+...
+ 34 |     pub fn check_before_round(&self, run: &Run, elapsed_secs: u64) -> StopDecision {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+ 69 |     pub fn record_tool_results(&mut self, results: &[ToolResult]) -> StopDecision {
+    |            ^^^^^^^^^^^^^^^^^^^
+...
+107 |     pub fn needs_human(gate: HumanGateType, reason: &str) -> StopDecision {
+    |            ^^^^^^^^^^^
+
+warning: methods `with_profiles`, `for_extraction`, and `for_coding` are never used
+  --> src\agent\model_router.rs:22:12
+   |
+17 | impl ModelRouter {
+   | ---------------- methods in this implementation
+...
+22 |     pub fn with_profiles(mut self, profiles: Vec<ModelProfile>) -> Self {
+   |            ^^^^^^^^^^^^^
+...
+54 |     pub fn for_extraction(&self) -> LlmConfig {
+   |            ^^^^^^^^^^^^^^
+...
+59 |     pub fn for_coding(&self) -> LlmConfig {
+   |            ^^^^^^^^^^
+
+warning: function `update_blueprint_from_correction` is never used
+   --> src\agent\blueprint_engine.rs:310:14
+    |
+310 | pub async fn update_blueprint_from_correction(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ensure_revision_schema` is never used
+   --> src\agent\blueprint_engine.rs:349:14
+    |
+349 | pub async fn ensure_revision_schema(pool: &sqlx::SqlitePool) {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `emit_resumed` is never used
+  --> src\agent\human_layer\intervention_manager.rs:62:14
+   |
+62 | pub async fn emit_resumed(app: &AppHandle, run_id: &str, intervention_id: &str) {
+   |              ^^^^^^^^^^^^
+
+warning: function `emit_recovery_failed` is never used
+  --> src\agent\human_layer\intervention_manager.rs:72:14
+   |
+72 | pub async fn emit_recovery_failed(app: &AppHandle, run_id: &str, reason: &str) {
+   |              ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `list_pending_interventions` is never used
+  --> src\agent\human_layer\intervention_manager.rs:80:14
+   |
+80 | pub async fn list_pending_interventions(pool: &SqlitePool) -> Vec<HumanIntervention> {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `parse_gate` is never used
+   --> src\agent\human_layer\intervention_manager.rs:160:4
+    |
+160 | fn parse_gate(s: &str) -> HumanGateType {
+    |    ^^^^^^^^^^
+
+warning: function `begin_teaching_session` is never used
+  --> src\agent\human_layer\teaching.rs:17:14
+   |
+17 | pub async fn begin_teaching_session(
+   |              ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `complete_teaching_session` is never used
+  --> src\agent\human_layer\teaching.rs:45:14
+   |
+45 | pub async fn complete_teaching_session(
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ensure_schema` is never used
+  --> src\agent\human_layer\teaching.rs:68:14
+   |
+68 | pub async fn ensure_schema(pool: &SqlitePool) {
+   |              ^^^^^^^^^^^^^
+
+warning: function `save_teaching_session` is never used
+  --> src\agent\human_layer\teaching.rs:84:10
+   |
+84 | async fn save_teaching_session(s: &HumanTeachingSession, pool: &SqlitePool) {
+   |          ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `request_correction` is never used
+  --> src\agent\human_layer\correction.rs:20:14
+   |
+20 | pub async fn request_correction(
+   |              ^^^^^^^^^^^^^^^^^^
+
+warning: function `complete_correction` is never used
+  --> src\agent\human_layer\correction.rs:52:14
+   |
+52 | pub async fn complete_correction(
+   |              ^^^^^^^^^^^^^^^^^^^
+
+warning: function `list_by_reason` is never used
+   --> src\agent\human_layer\correction.rs:104:14
+    |
+104 | pub async fn list_by_reason(
+    |              ^^^^^^^^^^^^^^
+
+warning: function `ensure_schema` is never used
+   --> src\agent\human_layer\correction.rs:129:14
+    |
+129 | pub async fn ensure_schema(pool: &SqlitePool) {
+    |              ^^^^^^^^^^^^^
+
+warning: function `save_correction_record` is never used
+   --> src\agent\human_layer\correction.rs:151:10
+    |
+151 | async fn save_correction_record(r: &HumanCorrectionRecord, pool: &SqlitePool) {
+    |          ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `record_trace` is never used
+  --> src\agent\human_layer\trace_recorder.rs:18:14
+   |
+18 | pub async fn record_trace(trace: &ActionTrace, pool: &SqlitePool) {
+   |              ^^^^^^^^^^^^
+
+warning: function `record_agent_thought` is never used
+  --> src\agent\human_layer\trace_recorder.rs:44:14
+   |
+44 | pub async fn record_agent_thought(
+   |              ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `record_tool_call` is never used
+  --> src\agent\human_layer\trace_recorder.rs:56:14
+   |
+56 | pub async fn record_tool_call(
+   |              ^^^^^^^^^^^^^^^^
+
+warning: function `record_tool_result` is never used
+  --> src\agent\human_layer\trace_recorder.rs:69:14
+   |
+69 | pub async fn record_tool_result(
+   |              ^^^^^^^^^^^^^^^^^^
+
+warning: function `record_human_action` is never used
+  --> src\agent\human_layer\trace_recorder.rs:82:14
+   |
+82 | pub async fn record_human_action(
+   |              ^^^^^^^^^^^^^^^^^^^
+
+warning: function `record_recovery` is never used
+  --> src\agent\human_layer\trace_recorder.rs:97:14
+   |
+97 | pub async fn record_recovery(
+   |              ^^^^^^^^^^^^^^^
+
+warning: function `get_run_traces` is never used
+   --> src\agent\human_layer\trace_recorder.rs:111:14
+    |
+111 | pub async fn get_run_traces(run_id: &str, pool: &SqlitePool) -> Vec<serde_json::Value> {
+    |              ^^^^^^^^^^^^^^
+
+warning: function `ensure_schema` is never used
+   --> src\agent\human_layer\trace_recorder.rs:131:14
+    |
+131 | pub async fn ensure_schema(pool: &SqlitePool) {
+    |              ^^^^^^^^^^^^^
+
+warning: function `signal_resume` is never used
+  --> src\agent\human_layer\recovery_bridge.rs:60:8
+   |
+60 | pub fn signal_resume(
+   |        ^^^^^^^^^^^^^
+
+warning: function `apply_resume_mode` is never used
+  --> src\agent\human_layer\recovery_bridge.rs:80:8
+   |
+80 | pub fn apply_resume_mode(
+   |        ^^^^^^^^^^^^^^^^^
+
+warning: struct `ResumeContext` is never constructed
+   --> src\agent\human_layer\recovery_bridge.rs:117:12
+    |
+117 | pub struct ResumeContext {
+    |            ^^^^^^^^^^^^^
+
+warning: function `extract_pattern_from_teaching` is never used
+  --> src\agent\human_layer\teaching_backflow.rs:21:14
+   |
+21 | pub async fn extract_pattern_from_teaching(
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `promote_pattern_to_blueprint_candidate` is never used
+  --> src\agent\human_layer\teaching_backflow.rs:88:14
+   |
+88 | pub async fn promote_pattern_to_blueprint_candidate(
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `promote_pattern_to_skill_candidate` is never used
+   --> src\agent\human_layer\teaching_backflow.rs:134:14
+    |
+134 | pub async fn promote_pattern_to_skill_candidate(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `run_teaching_backflow` is never used
+   --> src\agent\human_layer\teaching_backflow.rs:175:14
+    |
+175 | pub async fn run_teaching_backflow(
+    |              ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `save_pattern` is never used
+   --> src\agent\human_layer\teaching_backflow.rs:199:10
+    |
+199 | async fn save_pattern(pattern: &ReusablePattern, pool: &SqlitePool) {
+    |          ^^^^^^^^^^^^
+
+warning: function `list_patterns` is never used
+   --> src\agent\human_layer\teaching_backflow.rs:216:14
+    |
+216 | pub async fn list_patterns(pool: &SqlitePool) -> Vec<serde_json::Value> {
+    |              ^^^^^^^^^^^^^
+
+warning: function `ensure_schema` is never used
+   --> src\agent\human_layer\teaching_backflow.rs:227:14
+    |
+227 | pub async fn ensure_schema(pool: &SqlitePool) {
+    |              ^^^^^^^^^^^^^
+
+warning: function `compute_confidence` is never used
+   --> src\agent\human_layer\teaching_backflow.rs:245:4
+    |
+245 | fn compute_confidence(action_count: usize, session: &HumanTeachingSession) -> f64 {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: fields `default_args`, `depends_on`, `optional`, and `timeout_secs` are never read
+  --> src\agent\workflow_runtime\nodes.rs:16:9
+   |
+11 | pub struct NodeSpec {
+   |            -------- fields in this struct
+...
+16 |     pub default_args: serde_json::Value,
+   |         ^^^^^^^^^^^^
+17 |     pub depends_on: Option<u32>,
+   |         ^^^^^^^^^^
+18 |     pub optional: bool,
+   |         ^^^^^^^^
+19 |     pub timeout_secs: u32,
+   |         ^^^^^^^^^^^^
+   |
+   = note: `NodeSpec` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `current_node` is never used
+  --> src\agent\workflow_runtime\state.rs:44:12
+   |
+14 | impl WorkflowStateMachine {
+   | ------------------------- method in this implementation
+...
+44 |     pub fn current_node(&self) -> Option<&WorkflowNodeRun> {
+   |            ^^^^^^^^^^^^
+
+warning: function `get_all_available_tools` is never used
+    --> src\agent\tool_runtime.rs:2139:14
+     |
+2139 | pub async fn get_all_available_tools(
+     |              ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `get_mcp_tools` is never used
+    --> src\agent\tool_runtime.rs:2170:10
+     |
+2170 | async fn get_mcp_tools(app_handle: &AppHandle) -> Vec<ToolDef> {
+     |          ^^^^^^^^^^^^^
+
+warning: function `get_registry_tools` is never used
+    --> src\agent\tool_runtime.rs:2230:10
+     |
+2230 | async fn get_registry_tools(pool: &sqlx::SqlitePool) -> Vec<ToolDef> {
+     |          ^^^^^^^^^^^^^^^^^^
+
+warning: struct `ToolRegistryEntry` is never constructed
+  --> src\agent\tool_platform\registry.rs:19:12
+   |
+19 | pub struct ToolRegistryEntry {
+   |            ^^^^^^^^^^^^^^^^^
+
+warning: enum `ToolCategory` is never used
+  --> src\agent\tool_platform\registry.rs:50:10
+   |
+50 | pub enum ToolCategory {
+   |          ^^^^^^^^^^^^
+
+warning: associated items `from_builtin`, `success_rate`, and `gap_score` are never used
+  --> src\agent\tool_platform\registry.rs:58:12
+   |
+57 | impl ToolRegistryEntry {
+   | ---------------------- associated items in this implementation
+58 |     pub fn from_builtin(name: &str, description: &str) -> Self {
+   |            ^^^^^^^^^^^^
+...
+80 |     pub fn success_rate(&self) -> f64 {
+   |            ^^^^^^^^^^^^
+...
+87 |     pub fn gap_score(&self) -> f64 {
+   |            ^^^^^^^^^
+
+warning: function `sync_builtin_tools` is never used
+  --> src\agent\tool_platform\registry.rs:98:14
+   |
+98 | pub async fn sync_builtin_tools(pool: &SqlitePool) {
+   |              ^^^^^^^^^^^^^^^^^^
+
+warning: function `record_tool_call` is never used
+   --> src\agent\tool_platform\registry.rs:118:14
+    |
+118 | pub async fn record_tool_call(
+    |              ^^^^^^^^^^^^^^^^
+
+warning: function `record_manual_intervention` is never used
+   --> src\agent\tool_platform\registry.rs:143:14
+    |
+143 | pub async fn record_manual_intervention(tool_name: &str, pool: &SqlitePool) {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ToolCandidate` is never constructed
+   --> src\agent\tool_platform\registry.rs:243:12
+    |
+243 | pub struct ToolCandidate {
+    |            ^^^^^^^^^^^^^
+
+warning: enum `RiskLevel` is never used
+  --> src\agent\tool_platform\policy.rs:23:10
+   |
+23 | pub enum RiskLevel {
+   |          ^^^^^^^^^
+
+warning: struct `ToolPolicy` is never constructed
+  --> src\agent\tool_platform\policy.rs:31:12
+   |
+31 | pub struct ToolPolicy {
+   |            ^^^^^^^^^^
+
+warning: associated function `default_for` is never used
+  --> src\agent\tool_platform\policy.rs:47:12
+   |
+46 | impl ToolPolicy {
+   | --------------- associated function in this implementation
+47 |     pub fn default_for(tool_name: &str) -> Self {
+   |            ^^^^^^^^^^^
+
+warning: enum `PolicyDecision` is never used
+  --> src\agent\tool_platform\policy.rs:65:10
+   |
+65 | pub enum PolicyDecision {
+   |          ^^^^^^^^^^^^^^
+
+warning: function `evaluate` is never used
+  --> src\agent\tool_platform\policy.rs:78:14
+   |
+78 | pub async fn evaluate(
+   |              ^^^^^^^^
+
+warning: function `get_policy` is never used
+   --> src\agent\tool_platform\policy.rs:139:14
+    |
+139 | pub async fn get_policy(tool_name: &str, pool: &SqlitePool) -> ToolPolicy {
+    |              ^^^^^^^^^^
+
+warning: function `upsert_policy` is never used
+   --> src\agent\tool_platform\policy.rs:165:14
+    |
+165 | pub async fn upsert_policy(pol: &ToolPolicy, pool: &SqlitePool) {
+    |              ^^^^^^^^^^^^^
+
+warning: function `classify_default_risk` is never used
+   --> src\agent\tool_platform\policy.rs:218:4
+    |
+218 | fn classify_default_risk(tool_name: &str) -> RiskLevel {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `parse_risk` is never used
+   --> src\agent\tool_platform\policy.rs:231:4
+    |
+231 | fn parse_risk(s: &str) -> RiskLevel {
+    |    ^^^^^^^^^^
+
+warning: function `extract_path_arg` is never used
+   --> src\agent\tool_platform\policy.rs:240:4
+    |
+240 | fn extract_path_arg(args: &serde_json::Value) -> Option<String> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `is_path_allowed` is never used
+   --> src\agent\tool_platform\policy.rs:252:4
+    |
+252 | fn is_path_allowed(path: &str, allowed: &[String]) -> bool {
+    |    ^^^^^^^^^^^^^^^
+
+warning: multiple variants are never constructed
+  --> src\agent\ssot_validator.rs:51:5
+   |
+49 | pub enum DeviationKind {
+   |          ------------- variants in this enum
+50 |     // ✅ Allowed — dynamic decisions within node bounds
+51 |     ToolChoiceVaried,       // Different tool chosen (within policy)
+   |     ^^^^^^^^^^^^^^^^
+52 |     ArgFilled,              // Args filled at runtime
+   |     ^^^^^^^^^
+53 |     RetryApplied,           // Tool retried after failure
+   |     ^^^^^^^^^^^^
+54 |     ResumeBranchTaken,      // Different ResumeMode than default
+   |     ^^^^^^^^^^^^^^^^^
+...
+57 |     NodeSkipped,            // Optional node skipped
+   |     ^^^^^^^^^^^
+58 |     ExtraToolCall,          // More tool calls than blueprint expected
+   |     ^^^^^^^^^^^^^
+59 |     LateHumanGate,          // Human gate triggered but not in definition
+   |     ^^^^^^^^^^^^^
+...
+64 |     NodeOrderChanged,       // Core sequence reordered
+   |     ^^^^^^^^^^^^^^^^
+65 |     HumanGateBypassed,      // Defined human gate was skipped
+66 |     ToolPermissionEscalated, // Tool executed at higher risk than policy allows
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `DeviationKind` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variant `Info` is never constructed
+  --> src\agent\ssot_validator.rs:73:5
+   |
+72 | pub enum DeviationSeverity {
+   |          ----------------- variant in this enum
+73 |     Info,
+   |     ^^^^
+   |
+   = note: `DeviationSeverity` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `check_adhoc_promotion` is never used
+   --> src\agent\ssot_validator.rs:263:8
+    |
+263 | pub fn check_adhoc_promotion(
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: trait `RunMetrics` is never used
+   --> src\agent\ssot_validator.rs:314:7
+    |
+314 | trait RunMetrics {
+    |       ^^^^^^^^^^
+
+warning: function `update_template_structured` is never used
+   --> src\commands.rs:460:14
+    |
+460 | pub async fn update_template_structured(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `McpConfig` is never constructed
+ --> src\mcp\mod.rs:4:12
+  |
+4 | pub struct McpConfig {
+  |            ^^^^^^^^^
+
+warning: struct `ExternalMcpServer` is never constructed
+  --> src\mcp\mod.rs:10:12
+   |
+10 | pub struct ExternalMcpServer {
+   |            ^^^^^^^^^^^^^^^^^
+
+warning: field `name` is never read
+ --> src\mcp\client.rs:9:9
+  |
+8 | pub struct McpClient {
+  |            --------- field in this struct
+9 |     pub name: String,
+  |         ^^^^
+
+warning: function `create_project_mcp_server` is never used
+ --> src\mcp\server.rs:3:8
+  |
+3 | pub fn create_project_mcp_server() {
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `WorkflowCheckpoint` is never constructed
+   --> src\workflow\types.rs:204:12
+    |
+204 | pub struct WorkflowCheckpoint {
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: variant `Resumed` is never constructed
+   --> src\workflow\types.rs:235:5
+    |
+227 | pub enum WorkflowEventType {
+    |          ----------------- variant in this enum
+...
+235 |     Resumed,
+    |     ^^^^^^^
+    |
+    = note: `WorkflowEventType` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `node_id` is never read
+   --> src\workflow\types.rs:263:9
+    |
+261 | pub struct HumanNodeResponse {
+    |            ----------------- field in this struct
+262 |     pub execution_id: String,
+263 |     pub node_id: String,
+    |         ^^^^^^^
+    |
+    = note: `HumanNodeResponse` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: field `context_data` is never read
+  --> src\workflow\engine.rs:18:5
+   |
+14 | struct ActiveExecution {
+   |        --------------- field in this struct
+...
+18 |     context_data: Value,
+   |     ^^^^^^^^^^^^
+
+warning: struct `NodeExecutorContext` is never constructed
+  --> src\workflow\node_executor.rs:14:12
+   |
+14 | pub struct NodeExecutorContext {
+   |            ^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `get_previous_output`, and `resolve_template` are never used
+  --> src\workflow\node_executor.rs:24:12
+   |
+23 | impl NodeExecutorContext {
+   | ------------------------ associated items in this implementation
+24 |     pub fn new(execution_id: String, node_index: usize, previous_outputs: Value) -> Self {
+   |            ^^^
+...
+33 |     pub fn get_previous_output(&self, node_id: &str) -> Option<&Value> {
+   |            ^^^^^^^^^^^^^^^^^^^
+...
+38 |     pub fn resolve_template(&self, template: &str) -> String {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: methods `register`, `get`, `record_result`, `success_rate`, and `set_tier` are never used
+   --> src\workflow\tool_registry.rs:152:12
+    |
+ 84 | impl ToolRegistry {
+    | ----------------- methods in this implementation
+...
+152 |     pub fn register(&self, contract: ToolContract) {
+    |            ^^^^^^^^
+...
+158 |     pub fn get(&self, tool_id: &str) -> Option<ToolContract> {
+    |            ^^^
+...
+191 |     pub fn record_result(&self, tool_id: &str, success: bool) {
+    |            ^^^^^^^^^^^^^
+...
+203 |     pub fn success_rate(&self, tool_id: &str) -> Option<f64> {
+    |            ^^^^^^^^^^^^
+...
+223 |     pub fn set_tier(&self, tool_id: &str, tier: ToolTier) -> bool {
+    |            ^^^^^^^^
+
+warning: method `increment_usage` is never used
+   --> src\workflow\skill.rs:178:18
+    |
+ 51 | impl SkillPersistence {
+    | --------------------- method in this implementation
+...
+178 |     pub async fn increment_usage(&self, skill_id: &str, success: bool) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^^
+
+warning: enum `ModelCapability` is never used
+  --> src\workflow\model_router.rs:10:10
+   |
+10 | pub enum ModelCapability {
+   |          ^^^^^^^^^^^^^^^
+
+warning: struct `ModelConfig` is never constructed
+  --> src\workflow\model_router.rs:27:12
+   |
+27 | pub struct ModelConfig {
+   |            ^^^^^^^^^^^
+
+warning: struct `ModelRouter` is never constructed
+  --> src\workflow\model_router.rs:45:12
+   |
+45 | pub struct ModelRouter {
+   |            ^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src\workflow\model_router.rs:52:12
+    |
+ 51 | impl ModelRouter {
+    | ---------------- associated items in this implementation
+ 52 |     pub fn new() -> Self {
+    |            ^^^
+...
+ 60 |     pub fn add_model(&mut self, config: ModelConfig) {
+    |            ^^^^^^^^^
+...
+ 68 |     pub fn set_default(&mut self, model_id: &str) {
+    |            ^^^^^^^^^^^
+...
+ 73 |     pub fn select(&self, capability: &ModelCapability) -> Option<&ModelConfig> {
+    |            ^^^^^^
+...
+ 87 |     pub fn select_cheapest(&self) -> Option<&ModelConfig> {
+    |            ^^^^^^^^^^^^^^^
+...
+ 94 |     pub fn get_default(&self) -> Option<&ModelConfig> {
+    |            ^^^^^^^^^^^
+...
+101 |     pub fn infer_capability(task: &str) -> ModelCapability {
+    |            ^^^^^^^^^^^^^^^^
+...
+120 |     pub fn list_models(&self) -> &[ModelConfig] {
+    |            ^^^^^^^^^^^
+
+warning: methods `set_helper_path` and `close_all` are never used
+   --> src\workflow\browser.rs:92:12
+    |
+ 83 | impl BrowserManager {
+    | ------------------- methods in this implementation
+...
+ 92 |     pub fn set_helper_path(&mut self, path: String) {
+    |            ^^^^^^^^^^^^^^^
+...
+246 |     pub async fn close_all(&self) {
+    |                  ^^^^^^^^^
+
+warning: methods `get_template`, `record_success`, `record_failure`, and `list_experiences` are never used
+   --> src\workflow\experience.rs:109:18
+    |
+ 56 | impl ExperiencePersistence {
+    | -------------------------- methods in this implementation
+...
+109 |     pub async fn get_template(&self, template_id: &str) -> Result<ActionTemplate, String> {
+    |                  ^^^^^^^^^^^^
+...
+138 |     pub async fn record_success(&self, template_id: &str) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^
+...
+148 |     pub async fn record_failure(&self, template_id: &str, reason: &str) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^
+...
+190 |     pub async fn list_experiences(&self, limit: i64) -> Result<Vec<ExperienceRecord>, String> {
+    |                  ^^^^^^^^^^^^^^^^
+
+warning: function `backup_database` is never used
+   --> src\workflow\migration.rs:117:14
+    |
+117 | pub async fn backup_database(db_path: &str) -> Result<String, String> {
+    |              ^^^^^^^^^^^^^^^
+
+warning: `app` (lib) generated 132 warnings (run `cargo fix --lib -p app` to apply 21 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.17s
