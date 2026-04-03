@@ -4,7 +4,8 @@ import { invoke } from '@tauri-apps/api/core';
 import { SchemeEditor } from './SchemeEditor';
 import {
     ArrowLeft, File, ClipboardCheck, Zap, Info, LayoutList,
-    ExternalLink, Trash2, Play, FileVideo, Plus, Sparkles, Loader2, FileText, X
+    ExternalLink, Trash2, Play, FileVideo, Plus, Sparkles, Loader2, FileText, X,
+    MonitorSmartphone, Pin, PinOff, Search
 } from 'lucide-react';
 import { ProjectDetails } from './ProjectDetails';
 import { FileAutomationEngine } from '../utils/FileAutomationEngine';
@@ -31,6 +32,9 @@ export const ProjectWorkspace: React.FC = () => {
     const [fileSearch, setFileSearch] = useState('');
     const [fileCategoryFilter, setFileCategoryFilter] = useState('全部');
     const [hoveredFileId, setHoveredFileId] = useState<string | null>(null);
+
+    // Phase 10: AI Desk state
+    const [deskFiles, setDeskFiles] = useState<any[]>([]);
 
     const [templates, setTemplates] = useState<any[]>([]);
     const [isImportTemplateModalOpen, setIsImportTemplateModalOpen] = useState(false);
@@ -439,6 +443,7 @@ ${content}`;
 
     const TABS = [
         { id: 'details', label: '项目详情', icon: LayoutList },
+        { id: 'desk', label: 'AI 书桌', icon: MonitorSmartphone },
         { id: 'files', label: '项目文件', icon: File },
         { id: 'survey', label: '勘察记录', icon: ClipboardCheck },
         { id: 'automation', label: '联动方案', icon: Zap },
@@ -503,6 +508,84 @@ ${content}`;
 
                 {/* ── 项目详情 (AI 综述) ── */}
                 {currentView === 'details' && <ProjectDetails />}
+
+                {/* ── Phase 10: AI 书桌 ── */}
+                {currentView === 'desk' && (
+                    <div className="animate-in fade-in duration-500" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: 28, overflow: 'hidden' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 20 }}>
+                            <div>
+                                <h3 style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 900, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                                    AI 智能书桌 <MonitorSmartphone style={{ color: 'var(--brand)' }} size={20} />
+                                    {deskFiles.length > 0 && <span style={{ fontSize: 10, fontWeight: 800, padding: '3px 8px', borderRadius: 999, backgroundColor: 'var(--brand-subtle)', border: '1px solid rgba(59,130,246,0.2)', color: 'var(--brand-text)' }}>{deskFiles.length} 份聚焦</span>}
+                                </h3>
+                                <p style={{ margin: 0, fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic' }}>将关键文件钉到书桌，AI 对话时将自动聚焦这些资料进行分析。</p>
+                            </div>
+                        </div>
+
+                        {/* Desk Zone */}
+                        <div style={{
+                            flex: 1, overflow: 'auto',
+                            border: deskFiles.length === 0 ? '2.5px dashed var(--border)' : '1.5px solid var(--border)',
+                            borderRadius: 24, padding: 24,
+                            backgroundColor: deskFiles.length === 0 ? 'var(--bg-surface)' : 'var(--bg-raised)',
+                            transition: 'all 0.3s ease',
+                        }} className="custom-scrollbar">
+                            {deskFiles.length === 0 ? (
+                                <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+                                    <MonitorSmartphone size={48} style={{ color: 'var(--text-faint)', opacity: 0.4 }} />
+                                    <div style={{ textAlign: 'center' }}>
+                                        <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 6 }}>书桌空空如也</div>
+                                        <div style={{ fontSize: 12, color: 'var(--text-faint)' }}>前往「项目文件」，点击 📌 钉选文件到书桌</div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+                                    {deskFiles.map(file => (
+                                        <div key={file.id} style={{
+                                            padding: '18px 20px', borderRadius: 18,
+                                            border: '1.5px solid var(--border)',
+                                            backgroundColor: 'var(--bg-surface)',
+                                            boxShadow: 'var(--shadow-sm)',
+                                            transition: 'all 0.2s ease',
+                                            position: 'relative',
+                                        }}
+                                            onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 8px 25px rgba(59,130,246,0.15)'; e.currentTarget.style.borderColor = 'var(--brand)'; }}
+                                            onMouseLeave={e => { e.currentTarget.style.boxShadow = 'var(--shadow-sm)'; e.currentTarget.style.borderColor = 'var(--border)'; }}
+                                        >
+                                            <button
+                                                onClick={() => setDeskFiles(prev => prev.filter(f => f.id !== file.id))}
+                                                title="从书桌移除"
+                                                style={{
+                                                    position: 'absolute', top: 10, right: 10,
+                                                    padding: 4, borderRadius: 8, border: 'none',
+                                                    backgroundColor: 'rgba(239,68,68,0.1)', color: '#ef4444',
+                                                    cursor: 'pointer', display: 'flex',
+                                                }}
+                                            ><PinOff size={13} /></button>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+                                                <div style={{
+                                                    width: 36, height: 36, borderRadius: 12,
+                                                    backgroundColor: 'var(--brand-subtle)', border: '1px solid rgba(59,130,246,0.2)',
+                                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                                    color: 'var(--brand)', flexShrink: 0,
+                                                }}><FileText size={18} /></div>
+                                                <div style={{ overflow: 'hidden' }}>
+                                                    <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{file.name}</div>
+                                                    <div style={{ fontSize: 10, color: 'var(--text-faint)' }}>v{file.version} · {file.category}</div>
+                                                </div>
+                                            </div>
+                                            {file.ai_summary && (
+                                                <div style={{ fontSize: 11, color: 'var(--text-secondary)', lineHeight: 1.5, padding: '8px 10px', borderRadius: 10, backgroundColor: 'var(--bg-muted)', border: '1px solid var(--border-subtle)' }}>
+                                                    {file.ai_summary.length > 80 ? file.ai_summary.substring(0, 80) + '...' : file.ai_summary}
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                )}
 
                 {/* ── 项目文件 ── */}
                 {currentView === 'files' && (
@@ -588,6 +671,14 @@ ${content}`;
                                                 <td style={{ padding: '14px 20px', fontSize: 12, fontFamily: 'monospace', color: 'var(--text-muted)', fontWeight: 700 }}>v{file.version}</td>
                                                 <td style={{ padding: '14px 20px', textAlign: 'right' }}>
                                                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
+                                                        <button title="钉到书桌" onClick={() => {
+                                                            if (!deskFiles.find(d => d.id === file.id)) {
+                                                                setDeskFiles(prev => [...prev, file]);
+                                                            }
+                                                        }} style={{ padding: 8, borderRadius: 10, border: '1px solid var(--border)', backgroundColor: deskFiles.find(d => d.id === file.id) ? 'var(--brand-subtle)' : 'var(--bg-surface)', color: deskFiles.find(d => d.id === file.id) ? 'var(--brand)' : 'var(--text-muted)', cursor: 'pointer', boxShadow: '0 4px 10px rgba(15,23,42,0.08)', transition: 'transform 0.15s ease' }}
+                                                            onMouseEnter={e => (e.currentTarget.style.transform = 'translateY(-1px)')}
+                                                            onMouseLeave={e => (e.currentTarget.style.transform = 'translateY(0)')}
+                                                        ><Pin size={15} /></button>
                                                         <button title="打开文件" style={{ padding: 8, borderRadius: 10, border: '1px solid var(--border)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-muted)', cursor: 'pointer', boxShadow: '0 4px 10px rgba(15,23,42,0.08)', transition: 'transform 0.15s ease' }}
                                                             onMouseEnter={e => (e.currentTarget.style.transform = 'translateY(-1px)')}
                                                             onMouseLeave={e => (e.currentTarget.style.transform = 'translateY(0)')}

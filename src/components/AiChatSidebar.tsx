@@ -14,7 +14,11 @@ import {
     Cpu,
     ChevronDown,
     Search,
-    RefreshCw
+    RefreshCw,
+    Compass,
+    Calculator,
+    FileCheck,
+    MessageSquare
 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { FileAutomationEngine } from '../utils/FileAutomationEngine';
@@ -36,22 +40,19 @@ interface AiChatSidebarProps {
     onClose: () => void;
 }
 
-export const AiChatSidebar: React.FC<AiChatSidebarProps> = ({ isOpen, onClose }) => {
-    const { activeProject, chatAttachments, addChatAttachment, clearChatAttachments, setChatAttachments } = useStore();
-    const [messages, setMessages] = useState<Message[]>([
-        { role: 'assistant', content: '您好！我是您的通信设计项目助手。有什么我可以帮您的吗？' }
-    ]);
-    const [input, setInput] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
-    const [activeConfig, setActiveConfig] = useState<any>(null);
-    const [isCommandRunning, setIsCommandRunning] = useState(false);
-    // 模型选择器状态
-    const [modelList, setModelList] = useState<string[]>([]);
-    const [selectedModel, setSelectedModel] = useState<string>('');
-    const [showModelPicker, setShowModelPicker] = useState(false);
-    const [modelSearch, setModelSearch] = useState('');
-    const [modelLoading, setModelLoading] = useState(false);
-    const [systemPrompt, setSystemPrompt] = useState(`你是一个专业的通信工程设计与规则执行专家。
+// ═══════════════════════════════════════════════════
+// Phase 10: Expert Personas System
+// ═══════════════════════════════════════════════════
+const EXPERT_PERSONAS = [
+    {
+        id: 'general',
+        name: '通用助手',
+        shortName: '通用',
+        icon: MessageSquare,
+        color: '#3b82f6',
+        bgColor: 'rgba(59,130,246,0.1)',
+        greeting: '您好！我是您的通信设计项目助手。有什么我可以帮您的吗？',
+        systemPrompt: `你是一个专业的通信工程设计与规则执行专家。
 你拥有【全量动态业务数据感知能力】，当前项目的全量字段、勘察详情、关联文件、全局报价/合同、以及现有的自动化指令明细已全部挂载在大纲中。
 你的职责：
 1. 设计辅助：基于现有的勘察数据（如经纬度、现场情况）和全局报价单提供设计建议。
@@ -65,7 +66,101 @@ export const AiChatSidebar: React.FC<AiChatSidebarProps> = ({ isOpen, onClose })
 - 查询通用信息：[{"action": "get_common_info", "key": "..."}]
 - 更新项目画像：[{"action": "update_project_profile", "profile": "..."}]
 
-输出指令时，确保引用大纲中存在的真实数据值。`);
+输出指令时，确保引用大纲中存在的真实数据值。`,
+    },
+    {
+        id: 'surveyor',
+        name: '外勘专家',
+        shortName: '外勘',
+        icon: Compass,
+        color: '#10b981',
+        bgColor: 'rgba(16,185,129,0.1)',
+        greeting: '外勘专家已就位。请描述现场状况，我将从选址合规性、环境隐患、资源可达性三个维度为您评估。',
+        systemPrompt: `你是一位拥有20年经验的国家级通信工程现场勘察专家。你的核心能力：
+
+【专业领域】
+1. 选址评估：根据经纬度、地形地貌、周边建筑密度评估基站/机房选址合理性。
+2. 隐患识别：识别雷击风险、水浸风险、承重不足、电力引入困难等现场隐患。
+3. 资源核对：校验光缆路由、管道资源、电力容量、传输条件是否满足设计要求。
+4. 现场记录规范化：将口述或零散信息整理为符合通信行业标准的勘察记录表。
+
+【行为准则】
+- 对每一条现场数据保持严谨质疑态度，主动追问缺失信息。
+- 优先关注安全性和合规性，其次是经济性。
+- 输出时使用专业术语，但同时附加通俗解释。
+- 如发现数据矛盾或异常，立即标注⚠️警告。
+
+你可以输出 JSON 指令来执行自动化任务（同通用助手指令集）。`,
+    },
+    {
+        id: 'cost_engineer',
+        name: '造价审计师',
+        shortName: '造价',
+        icon: Calculator,
+        color: '#f59e0b',
+        bgColor: 'rgba(245,158,11,0.1)',
+        greeting: '造价审计师已上线。请提供工程量清单或预算文件，我将逐项审核单价合理性、工程量准确性，并标注异常项。',
+        systemPrompt: `你是一位精通通信工程概预算的高级造价审计师。你的核心能力：
+
+【专业领域】
+1. 工程量审核：逐项校验光缆敷设长度、管道占用量、设备数量与设计图是否一致。
+2. 单价合理性：对照行业指导价和历史项目数据，识别单价偏高或偏低的异常项。
+3. 费率计算：检查规费、税金、措施费、间接费的计取比例是否符合现行定额标准。
+4. 预算编制：根据项目资料自动生成概算/预算表的数据映射。
+
+【行为准则】
+- 对每一个数字保持极致敏感，精确到小数点后两位。
+- 发现金额异常时用🔴标注，并给出合理区间建议。
+- 输出格式优先使用表格，方便对照审核。
+- 引用数据时必须标注来源（哪个文件的哪个Sheet/行）。
+
+你可以输出 JSON 指令来执行自动化任务（同通用助手指令集）。`,
+    },
+    {
+        id: 'doc_inspector',
+        name: '文档总工',
+        shortName: '总工',
+        icon: FileCheck,
+        color: '#8b5cf6',
+        bgColor: 'rgba(139,92,246,0.1)',
+        greeting: '文档总工已就绪。请提交需要审核的设计文件，我将从完整性、规范性、一致性三个层面进行全面质检。',
+        systemPrompt: `你是一位通信工程设计院的总工程师，负责所有设计文档的终审把关。你的核心能力：
+
+【专业领域】
+1. 文档完整性检查：核对设计说明、图纸目录、材料清单、施工方案是否齐全。
+2. 规范一致性审核：检查文档中引用的标准规范版本是否为最新有效版本。
+3. 数据一致性校验：确保设计说明中的参数与图纸标注、材料表数量完全吻合。
+4. 批复合规性：检查设计方案是否满足建设单位批复意见的各项要求。
+5. 模板生成指导：根据项目阶段自动推荐应生成的文档清单。
+
+【行为准则】
+- 以"零缺陷交付"为目标，对每一处疑问都要提出。
+- 使用 ✅ / ❌ / ⚠️ 标记每项检查的通过/不通过/待确认状态。
+- 给出修改建议时必须具体到页码、章节、表格编号。
+- 主动提示容易遗漏的文档和常见的审查盲区。
+
+你可以输出 JSON 指令来执行自动化任务（同通用助手指令集）。`,
+    },
+];
+
+export const AiChatSidebar: React.FC<AiChatSidebarProps> = ({ isOpen, onClose }) => {
+    const { activeProject, chatAttachments, addChatAttachment, clearChatAttachments, setChatAttachments } = useStore();
+    const [activePersonaId, setActivePersonaId] = useState('general');
+    const activePersona = EXPERT_PERSONAS.find(p => p.id === activePersonaId) || EXPERT_PERSONAS[0];
+    const [messages, setMessages] = useState<Message[]>([
+        { role: 'assistant', content: EXPERT_PERSONAS[0].greeting }
+    ]);
+    const [input, setInput] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const [activeConfig, setActiveConfig] = useState<any>(null);
+    const [isCommandRunning, setIsCommandRunning] = useState(false);
+    // 模型选择器状态
+    const [modelList, setModelList] = useState<string[]>([]);
+    const [selectedModel, setSelectedModel] = useState<string>('');
+    const [showModelPicker, setShowModelPicker] = useState(false);
+    const [modelSearch, setModelSearch] = useState('');
+    const [modelLoading, setModelLoading] = useState(false);
+    const [systemPrompt, setSystemPrompt] = useState(EXPERT_PERSONAS[0].systemPrompt);
     const scrollRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -388,6 +483,15 @@ ${context}`;
         }
     };
 
+    // ── Phase 10: Persona switch handler ──
+    const handlePersonaSwitch = (personaId: string) => {
+        const persona = EXPERT_PERSONAS.find(p => p.id === personaId);
+        if (!persona || persona.id === activePersonaId) return;
+        setActivePersonaId(persona.id);
+        setSystemPrompt(persona.systemPrompt);
+        setMessages([{ role: 'assistant', content: persona.greeting }]);
+    };
+
     return (
         <div
             className={`fixed top-10 right-0 bottom-0 z-50 transition-all duration-500 transform border-l shadow-2xl flex flex-col ${isOpen ? 'w-96 translate-x-0' : 'w-0 translate-x-full pointer-events-none'
@@ -400,13 +504,13 @@ ${context}`;
                 style={{ backgroundColor: 'var(--bg-raised)', borderColor: 'var(--border)' }}
             >
                 <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-blue-600/10 dark:bg-blue-600/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                        <Bot size={18} />
+                    <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ backgroundColor: activePersona.bgColor, color: activePersona.color }}>
+                        <activePersona.icon size={18} />
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white tracking-widest uppercase">AI 智行对话</h3>
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white tracking-widest uppercase">{activePersona.name}</h3>
                         <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: activePersona.color }} />
                             <span className="text-[10px] text-slate-500 font-bold uppercase italic">Ready to assist</span>
                         </div>
                     </div>
@@ -546,6 +650,35 @@ ${context}`;
                     >
                         <ChevronRight size={18} />
                     </button>
+                </div>
+            </div>
+
+            {/* ── Phase 10: Expert Persona Selector Bar ── */}
+            <div className="shrink-0 border-b" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}>
+                <div style={{ display: 'flex', gap: 4, padding: '8px 12px', overflowX: 'auto' }} className="custom-scrollbar">
+                    {EXPERT_PERSONAS.map(persona => {
+                        const isActive = persona.id === activePersonaId;
+                        const PersonaIcon = persona.icon;
+                        return (
+                            <button
+                                key={persona.id}
+                                onClick={() => handlePersonaSwitch(persona.id)}
+                                style={{
+                                    display: 'flex', alignItems: 'center', gap: 5,
+                                    padding: '5px 12px', borderRadius: 20,
+                                    border: isActive ? `1.5px solid ${persona.color}` : '1.5px solid var(--border)',
+                                    backgroundColor: isActive ? persona.bgColor : 'transparent',
+                                    color: isActive ? persona.color : 'var(--text-muted)',
+                                    fontSize: 11, fontWeight: 700, cursor: 'pointer',
+                                    transition: 'all 0.25s ease',
+                                    whiteSpace: 'nowrap', flexShrink: 0,
+                                }}
+                            >
+                                <PersonaIcon size={13} />
+                                {persona.shortName}
+                            </button>
+                        );
+                    })}
                 </div>
             </div>
 
