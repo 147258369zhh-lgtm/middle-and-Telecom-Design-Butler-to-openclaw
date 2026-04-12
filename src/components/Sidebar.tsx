@@ -10,9 +10,8 @@ interface SidebarProps {
 const navItems = [
     { id: 'projects', label: '项目管理', icon: FolderKanban },
     { id: 'aihub', label: 'AI HUB', icon: Zap },
-    { id: 'templates', label: '全局模板', icon: FileText },
+    { id: 'unified_db', label: '知识库', icon: Database },
     { id: 'travel', label: '差旅管理', icon: PlaneTakeoff },
-    { id: 'common', label: '通用信息', icon: Database },
     { id: 'plugins', label: '插件管理', icon: Puzzle },
     { id: 'gotongx', label: '核心拓扑', icon: Network },
     { id: 'settings', label: '系统设置', icon: Settings },
@@ -23,7 +22,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
 
     return (
         <div style={{
-            width: isCollapsed ? 56 : 240,
+            width: isCollapsed ? 56 : 160,
             flexShrink: 0,
             height: '100%',
             backgroundColor: 'var(--sidebar-bg)',
@@ -85,8 +84,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
                                 width: '100%',
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: 10,
-                                padding: isCollapsed ? '10px 0' : '10px 12px',
+                                gap: 8,
+                                padding: isCollapsed ? '10px 0' : '10px 10px',
                                 justifyContent: isCollapsed ? 'center' : 'flex-start',
                                 borderRadius: 10,
                                 border: 'none',
@@ -106,8 +105,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
                                 if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';
                             }}
                         >
-                            <item.icon size={18} style={{ flexShrink: 0 }} />
-                            {!isCollapsed && <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.label}</span>}
+                            <div style={{ width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                <item.icon size={18} />
+                            </div>
+                            {!isCollapsed && (
+                                <span style={{ width: 56, textAlign: 'justify', textAlignLast: 'justify', textJustify: 'distribute-all-lines', whiteSpace: 'nowrap' }}>
+                                    {item.label}
+                                </span>
+                            )}
                         </button>
                     );
                 })}

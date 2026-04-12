@@ -732,8 +732,8 @@ ${content}`;
                             </div>
 
                             {/* Form Fields */}
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-                                <div style={{ padding: '28px', borderRadius: 24, backgroundColor: 'var(--bg-raised)', border: '1.5px solid var(--border)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
+                                <div style={{ flex: '1 1 400px', padding: '28px', borderRadius: 24, backgroundColor: 'var(--bg-raised)', border: '1.5px solid var(--border)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 20 }}>
                                     <div>
                                         <label style={{ display: 'block', fontSize: 10, fontWeight: 900, color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>勘察日期</label>
                                         <input type="date" value={surveyData.date} onChange={e => setSurveyData({ ...surveyData, date: e.target.value })} style={inp}
@@ -768,7 +768,7 @@ ${content}`;
                                             onFocus={e => (e.target.style.borderColor = 'var(--brand)')} onBlur={e => (e.target.style.borderColor = 'var(--border)')} />
                                     </div>
                                 </div>
-                                <div style={{ padding: '24px', borderRadius: 24, backgroundColor: 'var(--popover-bg)', border: '1.5px solid var(--popover-border)', boxShadow: 'var(--popover-shadow)', display: 'flex', flexDirection: 'column', gap: 12 }}>
+                                <div style={{ flex: '1 1 300px', padding: '24px', borderRadius: 24, backgroundColor: 'var(--popover-bg)', border: '1.5px solid var(--popover-border)', boxShadow: 'var(--popover-shadow)', display: 'flex', flexDirection: 'column', gap: 12 }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                         <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-primary)' }}>AI 结构化摘要</div>
                                         <span style={{ fontSize: 10, color: 'var(--text-faint)' }}>{surveyStructured ? '已生成' : '未生成'}</span>

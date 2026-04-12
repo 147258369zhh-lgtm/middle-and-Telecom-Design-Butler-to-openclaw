@@ -1,0 +1,395 @@
+    Checking app v0.1.0 (H:\project\混合平台\middle-and-Telecom-Design-Butler-to-openclaw\src-tauri)
+error: cannot find macro `app_log` in this scope
+   --> src\rag.rs:459:13
+    |
+459 |             app_log!("RAG", "🚀 BUS-ROUTED Success: Agent Gateway handled the RAG answer.");
+    |             ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+help: consider importing this macro through its public re-export
+    |
+  1 + use crate::app_log;
+    |
+
+error[E0422]: cannot find struct, variant or union type `ChatWithAiRequest` in module `crate::ai`
+   --> src\workflow\engine.rs:339:35
+    |
+339 |         let chat_req = crate::ai::ChatWithAiRequest {
+    |                                   ^^^^^^^^^^^^^^^^^
+    |
+   ::: src\ai.rs:31:1
+    |
+ 31 | pub struct ChatWithConfigRequest {
+    | -------------------------------- similarly named struct `ChatWithConfigRequest` defined here
+    |
+help: a struct with a similar name exists
+    |
+339 -         let chat_req = crate::ai::ChatWithAiRequest {
+339 +         let chat_req = crate::ai::ChatWithConfigRequest {
+    |
+
+warning: unused imports: `ensure_schema` and `list_pending_interventions`
+  --> src\agent\human_layer\mod.rs:18:32
+   |
+18 | pub use intervention_manager::{ensure_schema, list_pending_interventions};
+   |                                ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `crate::agent::types::*`
+ --> src\agent\tool_platform\registry.rs:1:5
+  |
+1 | use crate::agent::types::*;
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::agent::types::*`
+ --> src\agent\tool_platform\policy.rs:1:5
+  |
+1 | use crate::agent::types::*;
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::app_log`
+ --> src\agent\tool_platform\policy.rs:3:5
+  |
+3 | use crate::app_log;
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `Value`
+ --> src\agent\template_matcher.rs:3:24
+  |
+3 | use serde_json::{json, Value};
+  |                        ^^^^^
+
+warning: unused imports: `Value` and `json`
+ --> src\agent\constraint_extractor.rs:3:18
+  |
+3 | use serde_json::{json, Value};
+  |                  ^^^^  ^^^^^
+
+warning: unused import: `warn`
+ --> src\utils\office_converter.rs:4:21
+  |
+4 | use tracing::{info, warn, error};
+  |                     ^^^^
+
+warning: unused import: `serde_json::Value`
+ --> src\workflow\experience.rs:7:5
+  |
+7 | use serde_json::Value;
+  |     ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::session::SessionMap`
+ --> src\gotongx_bus\router.rs:3:5
+  |
+3 | use super::session::SessionMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Value`
+ --> src\gotongx_bus\agent_bridge.rs:1:24
+  |
+1 | use serde_json::{json, Value};
+  |                        ^^^^^
+
+warning: unreachable pattern
+    --> src\agent\tool_runtime.rs:2034:58
+     |
+ 542 |         "browser_open" | "browser_fill" | "browser_click" | "browser_extract"
+     |                                           --------------- matches all the relevant values
+...
+2034 |         "browser_fill_input" | "browser_select_option" | "browser_click" |
+     |                                                          ^^^^^^^^^^^^^^^ no value can reach this
+     |
+     = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+error[E0599]: no method named `try_state` found for struct `AppHandle<R>` in the current scope
+   --> src\agent\mod.rs:63:37
+    |
+ 63 |     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+    |                                     ^^^^^^^^^
+    |
+   ::: C:\Users\29136\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-2.10.3\src\lib.rs:750:6
+    |
+750 |   fn try_state<T>(&self) -> Option<State<'_, T>>
+    |      --------- the method is available for `AppHandle` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Manager` which provides `try_state` is implemented but not in scope; perhaps you want to import it
+    |
+ 17 + use tauri::Manager;
+    |
+help: there is a method `state` with a similar name
+    |
+ 63 -     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+ 63 +     if let Some(state) = app_handle.state::<crate::gotongx_bus::server::ServerState>() {
+    |
+
+error[E0599]: no method named `try_state` found for struct `AppHandle<R>` in the current scope
+   --> src\agent\mod.rs:119:37
+    |
+119 |     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+    |                                     ^^^^^^^^^
+    |
+   ::: C:\Users\29136\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-2.10.3\src\lib.rs:750:6
+    |
+750 |   fn try_state<T>(&self) -> Option<State<'_, T>>
+    |      --------- the method is available for `AppHandle` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Manager` which provides `try_state` is implemented but not in scope; perhaps you want to import it
+    |
+ 17 + use tauri::Manager;
+    |
+help: there is a method `state` with a similar name
+    |
+119 -     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+119 +     if let Some(state) = app_handle.state::<crate::gotongx_bus::server::ServerState>() {
+    |
+
+error[E0599]: no method named `try_state` found for struct `AppHandle<R>` in the current scope
+   --> src\agent\mod.rs:225:38
+    |
+225 |     if let Some(state) = _app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+    |                                      ^^^^^^^^^
+    |
+   ::: C:\Users\29136\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-2.10.3\src\lib.rs:750:6
+    |
+750 |   fn try_state<T>(&self) -> Option<State<'_, T>>
+    |      --------- the method is available for `AppHandle` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Manager` which provides `try_state` is implemented but not in scope; perhaps you want to import it
+    |
+ 17 + use tauri::Manager;
+    |
+help: there is a method `state` with a similar name
+    |
+225 -     if let Some(state) = _app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+225 +     if let Some(state) = _app_handle.state::<crate::gotongx_bus::server::ServerState>() {
+    |
+
+error[E0599]: no method named `try_state` found for struct `AppHandle<R>` in the current scope
+   --> src\agent\mod.rs:323:37
+    |
+323 |     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+    |                                     ^^^^^^^^^
+    |
+   ::: C:\Users\29136\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-2.10.3\src\lib.rs:750:6
+    |
+750 |   fn try_state<T>(&self) -> Option<State<'_, T>>
+    |      --------- the method is available for `AppHandle` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Manager` which provides `try_state` is implemented but not in scope; perhaps you want to import it
+    |
+ 17 + use tauri::Manager;
+    |
+help: there is a method `state` with a similar name
+    |
+323 -     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
+323 +     if let Some(state) = app_handle.state::<crate::gotongx_bus::server::ServerState>() {
+    |
+
+error[E0599]: no method named `try_state` found for struct `tauri::State<'_, Pool<Sqlite>>` in the current scope
+   --> src\rag.rs:358:29
+    |
+358 |     if let Some(bus) = pool.try_state::<crate::gotongx_bus::server::ServerState>() {
+    |                             ^^^^^^^^^ method not found in `tauri::State<'_, Pool<Sqlite>>`
+
+error[E0599]: no method named `try_state` found for struct `tauri::State<'_, Pool<Sqlite>>` in the current scope
+   --> src\rag.rs:450:29
+    |
+450 |     if let Some(bus) = pool.try_state::<crate::gotongx_bus::server::ServerState>() {
+    |                             ^^^^^^^^^ method not found in `tauri::State<'_, Pool<Sqlite>>`
+
+warning: variable does not need to be mutable
+   --> src\workflow\engine.rs:274:25
+    |
+274 |                     let mut retried = false;
+    |                         ----^^^^^^^
+    |                         |
+    |                         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+error[E0308]: arguments to this function are incorrect
+   --> src\workflow\engine.rs:347:22
+    |
+347 |         let result = crate::ai::chat_with_ai(
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^
+348 |             app_handle.state::<crate::gotongx_bus::server::ServerState>(),
+    |             ------------------------------------------------------------- expected `tauri::State<'_, Pool<Sqlite>>`, found `tauri::State<'_, ServerState>`
+349 |             pool,
+    |             ---- expected `tauri::State<'_, ServerState>`, found `tauri::State<'_, Pool<Sqlite>>`
+    |
+note: function defined here
+   --> src\ai.rs:213:14
+    |
+213 | pub async fn chat_with_ai(
+    |              ^^^^^^^^^^^^
+help: swap these arguments
+    |
+347 ~         let result = crate::ai::chat_with_ai(
+348 +             pool,
+349 +             app_handle.state::<crate::gotongx_bus::server::ServerState>(),
+350 +             chat_req,
+351 ~         ).await?;
+    |
+
+error[E0599]: no method named `state` found for struct `AppHandle<R>` in the current scope
+   --> src\gotongx_bus\router.rs:112:48
+    |
+112 |                 .fetch_all(&*(state.app_handle.state::<crate::db::DbPool>()))
+    |                                                ^^^^^
+    |
+   ::: C:\Users\29136\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-2.10.3\src\lib.rs:735:6
+    |
+735 |   fn state<T>(&self) -> State<'_, T>
+    |      ----- the method is available for `AppHandle` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Manager` which provides `state` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use tauri::Manager;
+    |
+help: there is a method `try_state` with a similar name
+    |
+112 |                 .fetch_all(&*(state.app_handle.try_state::<crate::db::DbPool>()))
+    |                                                ++++
+
+error[E0282]: type annotations needed
+   --> src\gotongx_bus\router.rs:111:28
+    |
+111 |               let projects = sqlx::query_as::<_, crate::models::Project>("SELECT * FROM projects ORDER BY created_at DESC")
+    |  ____________________________^
+112 | |                 .fetch_all(&*(state.app_handle.state::<crate::db::DbPool>()))
+113 | |                 .await
+    | |______________________^ cannot infer type
+
+error[E0382]: borrow of moved value: `state`
+   --> src\gotongx_bus\server.rs:224:5
+    |
+ 99 | async fn handle_socket(mut socket: WebSocket, state: ServerState) {
+    |                                               ----- move occurs because `state` has type `ServerState`, which does not implement the `Copy` trait
+...
+175 |     let mut recv_task = tokio::spawn(async move {
+    |                                      ---------- value moved here
+176 |         let lease_duration = Duration::from_millis(lease_ms);
+177 |         loop {
+    |         ---- inside of this loop
+...
+181 |                     if let Err(e) = super::router::dispatch_incoming_message(&text, &state, &instance_clone).await {
+    |                                                                                      ----- variable moved due to use in coroutine
+...
+224 |     state.sessions.remove(&instance_id);
+    |     ^^^^^^^^^^^^^^ value borrowed here after move
+    |
+    = note: borrow occurs due to deref coercion to `DashMap<std::string::String, session::Session>`
+help: consider cloning the value before moving it into the closure
+    |
+175 ~     let value = state.clone();
+176 ~     let mut recv_task = tokio::spawn(async move {
+177 |         let lease_duration = Duration::from_millis(lease_ms);
+...
+181 |                     // println!("📩 RECV [{}]: {}", instance_clone, text);
+182 ~                     if let Err(e) = super::router::dispatch_incoming_message(&text, &value, &instance_clone).await {
+    |
+
+warning: variable does not need to be mutable
+  --> src\gotongx_bus\server.rs:92:5
+   |
+92 |     mut ws: WebSocketUpgrade,
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: unused import: `Manager`
+ --> src\mcp\commands.rs:4:13
+  |
+4 | use tauri::{Manager, State};
+  |             ^^^^^^^
+
+warning: unused variable: `elapsed`
+  --> src\agent\react_loop.rs:42:17
+   |
+42 |             let elapsed = session_start.elapsed().as_millis() as u64;
+   |                 ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_elapsed`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `analysis`
+    --> src\agent\tool_runtime.rs:1156:17
+     |
+1156 |             let analysis = arguments["analysis"].as_str().ok_or("excel_analyze: missing analysis")?;
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_analysis`
+
+warning: unused variable: `merge_type`
+    --> src\agent\tool_runtime.rs:1208:17
+     |
+1208 |             let merge_type = arguments["merge_type"].as_str().unwrap_or("concat");
+     |                 ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_merge_type`
+
+warning: unused variable: `tool_list`
+  --> src\agent\blueprint_engine.rs:71:5
+   |
+71 |     tool_list: &str,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tool_list`
+
+warning: unused variable: `intent`
+   --> src\agent\blueprint_engine.rs:128:5
+    |
+128 |     intent: &str,
+    |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_intent`
+
+warning: unused variable: `fail`
+   --> src\agent\tool_platform\registry.rs:172:47
+    |
+172 |     rows.into_iter().map(|(name, total, succ, fail, lat, manual, hrr, flag)| {
+    |                                               ^^^^ help: if this is intentional, prefix it with an underscore: `_fail`
+
+warning: unused variable: `required_bp_count`
+   --> src\agent\ssot_validator.rs:102:9
+    |
+102 |     let required_bp_count = bp_steps.iter().filter(|s| !s.optional).count();
+    |         ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_required_bp_count`
+
+warning: unused variable: `completed_count`
+   --> src\agent\ssot_validator.rs:103:9
+    |
+103 |     let completed_count = run_nodes.iter()
+    |         ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_completed_count`
+
+warning: unused variable: `desc`
+   --> src\agent\ssot_validator.rs:340:32
+    |
+340 |     for (seq, (_, kind, actor, desc, payload_str, success_str, _, ts)) in rows.into_iter().enumerate() {
+    |                                ^^^^ help: if this is intentional, prefix it with an underscore: `_desc`
+
+warning: unused variable: `constraints`
+   --> src\agent\template_matcher.rs:343:9
+    |
+343 |     let constraints = &template_match.constraints;
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_constraints`
+
+warning: unused variable: `has_fill`
+  --> src\agent\constraint_extractor.rs:84:9
+   |
+84 |     let has_fill = desc.contains("填充") || desc.contains("填入") || desc.contains("写入");
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_has_fill`
+
+warning: unused variable: `app_handle`
+  --> src\workflow\mod.rs:67:5
+   |
+67 |     app_handle: AppHandle,
+   |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_app_handle`
+
+warning: unused variable: `state_clone`
+   --> src\gotongx_bus\server.rs:170:9
+    |
+170 |     let state_clone = state.sessions.clone();
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_state_clone`
+
+Some errors have detailed explanations: E0282, E0308, E0382, E0422, E0599.
+For more information about an error, try `rustc --explain E0282`.
+warning: `app` (lib) generated 27 warnings
+error: could not compile `app` (lib) due to 12 previous errors; 27 warnings emitted
+

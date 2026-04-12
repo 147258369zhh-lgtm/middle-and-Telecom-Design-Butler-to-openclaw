@@ -89,7 +89,7 @@ pub async fn run_bus_server(port: u16, bus_token: String, app_handle: tauri::App
 }
 
 async fn ws_handler(
-    mut ws: WebSocketUpgrade,
+    ws: WebSocketUpgrade,
     ValidatedToken(token): ValidatedToken,
     State(state): State<ServerState>,
 ) -> impl IntoResponse {
@@ -171,6 +171,7 @@ async fn handle_socket(mut socket: WebSocket, state: ServerState) {
     let instance_clone = instance_id.clone();
     let lease_ms = manifest.lease_ttl_ms;
     let app_handle_clone = state.app_handle.clone();
+    let state_value = state.clone();
     
     let mut recv_task = tokio::spawn(async move {
         let lease_duration = Duration::from_millis(lease_ms);
@@ -178,7 +179,7 @@ async fn handle_socket(mut socket: WebSocket, state: ServerState) {
             match timeout(lease_duration, receiver.next()).await {
                 Ok(Some(Ok(Message::Text(text)))) => {
                     // println!("📩 RECV [{}]: {}", instance_clone, text);
-                    if let Err(e) = super::router::dispatch_incoming_message(&text, &state, &instance_clone).await {
+                    if let Err(e) = super::router::dispatch_incoming_message(&text, &state_value, &instance_clone).await {
                         println!("⚠️ Route Drop: {}", e);
                     }
                 },

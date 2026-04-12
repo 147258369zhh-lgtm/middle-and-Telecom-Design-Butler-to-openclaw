@@ -32,7 +32,7 @@ pub mod template_matcher;
 pub mod constraint_extractor;
 
 use types::*;
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 use crate::app_log;
 use crate::db::DbPool;
 
@@ -61,7 +61,7 @@ pub async fn agent_run(
     
     // Inject Bus State for middleware routing
     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
-        llm = llm.with_bus(state);
+        llm = llm.with_bus((*state).clone());
     }
 
     let tools = tool_runtime::get_builtin_tools();
@@ -117,7 +117,7 @@ pub async fn agent_run_workflow(
 
     // Inject Bus State for middleware routing
     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
-        llm = llm.with_bus(state);
+        llm = llm.with_bus((*state).clone());
     }
 
     let tools = tool_runtime::get_builtin_tools();
@@ -223,7 +223,7 @@ pub async fn agent_create_blueprint(
 
     // Inject Bus State for middleware routing
     if let Some(state) = _app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
-        llm = llm.with_bus(state);
+        llm = llm.with_bus((*state).clone());
     }
     app_log!("AGENT", "  LLM client ready (Bus Hijack active if gateway online), starting 3-phase generation...");
 
@@ -321,7 +321,7 @@ pub async fn agent_test_blueprint(
 
     // Inject Bus State for middleware routing
     if let Some(state) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
-        llm = llm.with_bus(state);
+        llm = llm.with_bus((*state).clone());
     }
     let tools = tool_runtime::get_builtin_tools();
     let ctx = context::ContextManager::new(tools);

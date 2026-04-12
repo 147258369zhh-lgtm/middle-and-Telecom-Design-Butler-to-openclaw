@@ -1,0 +1,125 @@
+src/components/AbilityManager.tsx(1,59): error TS6133: 'useMemo' is declared but its value is never read.
+src/components/AbilityManager.tsx(147,74): error TS2322: Type '"office"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(148,76): error TS2322: Type '"office"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(149,77): error TS2322: Type '"office"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(150,82): error TS2322: Type '"office"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(151,74): error TS2322: Type '"office"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(152,72): error TS2322: Type '"office"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(154,71): error TS2322: Type '"document"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(155,73): error TS2322: Type '"document"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(156,73): error TS2322: Type '"document"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(157,75): error TS2322: Type '"document"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(158,68): error TS2322: Type '"document"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(159,76): error TS2322: Type '"document"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(160,71): error TS2322: Type '"document"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(161,76): error TS2322: Type '"document"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(163,64): error TS2322: Type '"ai"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(164,64): error TS2322: Type '"ai"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(165,69): error TS2322: Type '"ai"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(180,68): error TS2322: Type '"template"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(181,70): error TS2322: Type '"template"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(183,73): error TS2322: Type '"info"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(184,76): error TS2322: Type '"info"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(186,66): error TS2322: Type '"survey"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(187,72): error TS2322: Type '"survey"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(189,69): error TS2322: Type '"automation"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(190,71): error TS2322: Type '"automation"' is not assignable to type '"project" | "file" | "system" | "browser" | "mcp"'.
+src/components/AbilityManager.tsx(740,10): error TS6133: 'expandedSections' is declared but its value is never read.
+src/components/AbilityManager.tsx(740,28): error TS6133: 'setExpandedSections' is declared but its value is never read.
+src/components/AbilityManager.tsx(741,10): error TS6133: 'assetSearch' is declared but its value is never read.
+src/components/AbilityManager.tsx(741,23): error TS6133: 'setAssetSearch' is declared but its value is never read.
+src/components/AbilityManager.tsx(754,10): error TS6133: 'configSection' is declared but its value is never read.
+src/components/AbilityManager.tsx(754,25): error TS6133: 'setConfigSection' is declared but its value is never read.
+src/components/AbilityManager.tsx(759,9): error TS6133: 'mcpSkills' is declared but its value is never read.
+src/components/AbilityManager.tsx(760,9): error TS6133: 'skillItems' is declared but its value is never read.
+src/components/AbilityManager.tsx(775,9): error TS6133: 'updateNodeData' is declared but its value is never read.
+src/components/AbilityManager.tsx(783,9): error TS6133: 'onDragStart' is declared but its value is never read.
+src/components/AbilityManager.tsx(988,13): error TS6133: 'compiled' is declared but its value is never read.
+src/components/AbilityManager.tsx(1382,29): error TS2322: Type '(directMsg?: string) => Promise<void>' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Types of parameters 'directMsg' and 'event' are incompatible.
+    Type 'MouseEvent<HTMLButtonElement, MouseEvent>' is not assignable to type 'string'.
+src/components/AgentManager.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/components/AgentManager.tsx(156,30): error TS6133: 'setRevisionCandidates' is declared but its value is never read.
+src/components/AgentManager.tsx(157,10): error TS6133: 'loading' is declared but its value is never read.
+src/components/AgentManager.tsx(157,19): error TS6133: 'setLoading' is declared but its value is never read.
+src/components/AiChatSidebar.tsx(445,21): error TS2304: Cannot find name 'setProjects'.
+src/components/AiChatSidebar.tsx(447,36): error TS2552: Cannot find name 'setActiveProject'. Did you mean 'activeProject'?
+src/components/aihub/constants.ts(148,23): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"mcp"' have no overlap.
+src/components/aihub/constants.ts(149,23): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"skill"' have no overlap.
+src/components/aihub/constants.ts(153,23): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"mcp"' have no overlap.
+src/components/aihub/constants.ts(154,23): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"skill"' have no overlap.
+src/components/aihub/constants.ts(165,14): error TS2367: This comparison appears to be unintentional because the types '"budget" | "spec" | "library"' and '"mcp"' have no overlap.
+src/components/aihub/constants.ts(169,14): error TS2367: This comparison appears to be unintentional because the types '"budget" | "spec" | "library"' and '"skill"' have no overlap.
+src/components/aihub/HubEditor.tsx(34,7): error TS2367: This comparison appears to be unintentional because the types '"budget" | "spec" | "library"' and '"mcp"' have no overlap.
+src/components/aihub/HubEditor.tsx(42,7): error TS2367: This comparison appears to be unintentional because the types '"budget" | "spec" | "composite" | "library"' and '"skill"' have no overlap.
+src/components/aihub/HubEditor.tsx(191,18): error TS2367: This comparison appears to be unintentional because the types '"budget" | "spec" | "composite" | "library"' and '"mcp"' have no overlap.
+src/components/aihub/HubEditor.tsx(225,18): error TS2367: This comparison appears to be unintentional because the types '"budget" | "spec" | "composite" | "library"' and '"skill"' have no overlap.
+src/components/aihub/HubList.tsx(54,28): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"mcp"' have no overlap.
+src/components/aihub/HubList.tsx(54,45): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"skill"' have no overlap.
+src/components/aihub/HubList.tsx(57,35): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"mcp"' have no overlap.
+src/components/aihub/HubList.tsx(202,25): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"mcp"' have no overlap.
+src/components/aihub/HubList.tsx(205,30): error TS2367: This comparison appears to be unintentional because the types 'HubTab' and '"mcp"' have no overlap.
+src/components/aihub/HubList.tsx(233,24): error TS2367: This comparison appears to be unintentional because the types '"library"' and '"mcp"' have no overlap.
+src/components/CommonInfoManager.tsx(119,33): error TS2723: Cannot invoke an object which is possibly 'null' or 'undefined'.
+src/components/CommonInfoManager.tsx(120,22): error TS2349: This expression is not callable.
+  Not all constituents of type 'string | number | boolean | Date | CellErrorValue | CellRichTextValue | CellHyperlinkValue | CellFormulaValue | CellSharedFormulaValue | (<U>(callbackfn: (value: CellValue, index: number, array: CellValue[]) => U, thisArg?: any) => U[])' are callable.
+    Type 'string' has no call signatures.
+src/components/CommonInfoManager.tsx(120,26): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/CommonInfoManager.tsx(121,29): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/CommonInfoManager.tsx(122,26): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/ProjectCard.tsx(71,11): error TS6133: 'highlight' is declared but its value is never read.
+src/components/ProjectWorkspace.tsx(164,33): error TS2723: Cannot invoke an object which is possibly 'null' or 'undefined'.
+src/components/ProjectWorkspace.tsx(165,22): error TS2349: This expression is not callable.
+  Not all constituents of type 'string | number | boolean | Date | CellErrorValue | CellRichTextValue | CellHyperlinkValue | CellFormulaValue | CellSharedFormulaValue | (<U>(callbackfn: (value: CellValue, index: number, array: CellValue[]) => U, thisArg?: any) => U[])' are callable.
+    Type 'string' has no call signatures.
+src/components/ProjectWorkspace.tsx(165,26): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/ProjectWorkspace.tsx(166,29): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/ProjectWorkspace.tsx(167,26): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/ProjectWorkspace.tsx(345,11): error TS6133: 'handleImportTemplatesIntoProject' is declared but its value is never read.
+src/components/Sidebar.tsx(2,24): error TS6133: 'FileText' is declared but its value is never read.
+src/components/telecom/TelecomBudgetEngine.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/components/telecom/TelecomBudgetEngine.tsx(1,27): error TS6133: 'useEffect' is declared but its value is never read.
+src/components/telecom/TelecomBudgetEngine.tsx(4,27): error TS6133: 'ArrowRight' is declared but its value is never read.
+src/components/telecom/TelecomBudgetEngine.tsx(5,33): error TS6133: 'ChevronRight' is declared but its value is never read.
+src/components/TitleBar.tsx(2,34): error TS6133: 'Minus' is declared but its value is never read.
+src/components/TitleBar.tsx(2,41): error TS6133: 'Square' is declared but its value is never read.
+src/components/TitleBar.tsx(2,49): error TS6133: 'MinusSquare' is declared but its value is never read.
+src/components/TitleBar.tsx(2,62): error TS6133: 'X' is declared but its value is never read.
+src/components/TitleBar.tsx(15,12): error TS6133: 'isMaximized' is declared but its value is never read.
+src/components/TravelManager.tsx(94,12): error TS6133: 'tripScanPreview' is declared but its value is never read.
+src/components/TravelManager.tsx(209,11): error TS6133: 'handleAddInvoice' is declared but its value is never read.
+src/components/unified_db/KnowledgeGraph.tsx(1,28): error TS6133: 'useMemo' is declared but its value is never read.
+src/components/unified_db/KnowledgeGraph.tsx(1,37): error TS6133: 'useState' is declared but its value is never read.
+src/components/unified_db/KnowledgeGraph.tsx(2,85): error TS1484: 'Node' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/components/unified_db/KnowledgeGraph.tsx(2,91): error TS1484: 'Edge' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/components/unified_db/KnowledgeGraph.tsx(26,13): error TS6133: 'varCount' is declared but its value is never read.
+src/components/unified_db/KnowledgeGraph.tsx(27,13): error TS6133: 'tempCount' is declared but its value is never read.
+src/components/unified_db/KnowledgeGraph.tsx(92,18): error TS2345: Argument of type 'Node[]' is not assignable to parameter of type 'SetStateAction<never[]>'.
+  Type 'Node[]' is not assignable to type 'never[]'.
+    Type 'Node' is not assignable to type 'never'.
+src/components/unified_db/KnowledgeGraph.tsx(93,18): error TS2345: Argument of type 'Edge[]' is not assignable to parameter of type 'SetStateAction<never[]>'.
+  Type 'Edge[]' is not assignable to type 'never[]'.
+    Type 'Edge' is not assignable to type 'never'.
+src/components/unified_db/KnowledgeGraph.tsx(109,31): error TS6133: 'evt' is declared but its value is never read.
+src/components/unified_db/KnowledgeGraph.tsx(109,62): error TS2339: Property 'data' does not exist on type 'never'.
+src/components/unified_db/ZenEditor.tsx(3,10): error TS6133: 'Link2' is declared but its value is never read.
+src/components/unified_db/ZenEditor.tsx(15,28): error TS6133: 'backlinks' is declared but its value is never read.
+src/components/UnifiedDatabaseManager.tsx(5,36): error TS6133: 'Sparkles' is declared but its value is never read.
+src/components/UnifiedDatabaseManager.tsx(5,61): error TS6133: 'Settings' is declared but its value is never read.
+src/components/WorkflowCanvas.tsx(1,27): error TS6133: 'useEffect' is declared but its value is never read.
+src/components/WorkflowCanvas.tsx(57,24): error TS6133: 'setWorkflowDesc' is declared but its value is never read.
+src/components/WorkflowManager.tsx(6,34): error TS6133: 'ChevronRight' is declared but its value is never read.
+src/components/WorkflowManager.tsx(6,56): error TS6133: 'RefreshCw' is declared but its value is never read.
+src/components/WorkflowManager.tsx(161,19): error TS6133: 'execId' is declared but its value is never read.
+src/gotongx-sdk/client.ts(21,13): error TS6133: 'reconnectTimer' is declared but its value is never read.
+src/gotongx-sdk/client.ts(73,25): error TS6133: 'ev' is declared but its value is never read.
+src/types/gotongx-protocol.ts(8,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/types/gotongx-protocol.ts(16,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/types/gotongx-protocol.ts(23,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/types/gotongx-protocol.ts(32,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/types/gotongx-protocol.ts(117,38): error TS6133: 'TInfo' is declared but its value is never read.
+src/utils/gotongx-schemas.ts(2,40): error TS6133: 'TaskStatus' is declared but its value is never read.
+src/utils/gotongx-schemas.ts(13,5): error TS2353: Object literal may only specify known properties, and 'errorMap' does not exist in type '{ error?: string | $ZodErrorMap<$ZodIssueInvalidValue<unknown>> | undefined; message?: string | undefined; }'.
+src/utils/gotongx-schemas.ts(27,19): error TS2554: Expected 2-3 arguments, but got 1.
+src/utils/gotongx-schemas.ts(28,20): error TS2554: Expected 2-3 arguments, but got 1.
+src/utils/gotongx-schemas.ts(46,14): error TS2554: Expected 2-3 arguments, but got 1.

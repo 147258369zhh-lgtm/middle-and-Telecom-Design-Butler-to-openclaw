@@ -140,11 +140,11 @@ ${context}
                 </div>
 
                 {/* Main Content Area */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 24, alignItems: 'start' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
                     
                     {/* Project Summary Board */}
-                    <div style={{ ...sectionStyle, minHeight: 400 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+                    <div style={{ ...sectionStyle, minHeight: 400, flex: '1 1 400px', minWidth: 0 }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, gap: 12 }}>
                             <h3 style={sectionTitleStyle}>
                                 <Sparkles size={18} style={{ color: 'var(--brand)' }} />
                                 AI 项目深度综述
@@ -215,7 +215,7 @@ ${context}
                     </div>
 
                     {/* Sidebar Info */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 20, flex: '1 1 300px', maxWidth: 400, minWidth: 260 }}>
                         
                         {/* Project Context */}
                         <div style={sectionStyle}>

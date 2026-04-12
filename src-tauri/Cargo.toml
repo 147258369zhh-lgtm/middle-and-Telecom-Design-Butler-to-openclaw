@@ -48,3 +48,4 @@ dirs = "5"
 lazy_static = "1.5"
 axum = { version = "0.8.4", features = ["ws", "macros"] }
 dashmap = "6.1.0"
+tauri-plugin-shell = "2.3.5"

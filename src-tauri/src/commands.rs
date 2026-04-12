@@ -56,6 +56,17 @@ pub async fn create_project(
         .await
         .map_err(|e| e.to_string())?;
 
+    let project = Project {
+        id: id.clone(),
+        name: name.clone(),
+        number: number.clone(),
+        city: city.clone(),
+        project_type: project_type.clone(),
+        created_at: chrono::Utc::now().to_rfc3339(),
+        path: path_str,
+        remarks: remarks.clone(),
+        last_opened_at: None,
+        stage: "前期规划".to_string(),
         summary: None,
         ai_profile: None,
     };
@@ -905,4 +916,37 @@ pub async fn rename_file(from: String, to: String) -> Result<(), String> {
     }
     fs::rename(source, target).map_err(|e| format!("重命名失败: {}", e))?;
     Ok(())
+}
+
+#[tauri::command]
+pub async fn extract_pdf_sidecar(app: tauri::AppHandle, pdf_path: String) -> Result<String, String> {
+    use tauri_plugin_shell::ShellExt;
+    
+    let temp_dir = std::env::temp_dir();
+    let out_path = temp_dir.join(format!("pdf_out_{}.json", uuid::Uuid::new_v4()));
+    
+    let cmd = app.shell()
+        .sidecar("pdf2md_extractor")
+        .map_err(|e| format!("无法加载 PDF 提取大引擎 (Sidecar): {}", e))?
+        .arg("--pdf")
+        .arg(&pdf_path)
+        .arg("--out")
+        .arg(out_path.to_str().unwrap());
+        
+    crate::app_log!("CMD", "Invoking sidecar for PDF: {}", pdf_path);
+    let output = cmd.output().await.map_err(|e| format!("执行提取引擎失败: {}", e))?;
+    
+    if !output.status.success() {
+        let err_str = String::from_utf8_lossy(&output.stderr);
+        let out_str = String::from_utf8_lossy(&output.stdout);
+        if let Ok(json_str) = std::fs::read_to_string(&out_path) {
+            let _ = std::fs::remove_file(&out_path);
+            return Ok(json_str);
+        }
+        return Err(format!("Engine error [{}]: {}\n{}", output.status.code().unwrap_or(0), out_str, err_str));
+    }
+    
+    let json_str = std::fs::read_to_string(&out_path).map_err(|e| format!("读取结果失败: {}", e))?;
+    let _ = std::fs::remove_file(&out_path);
+    Ok(json_str)
 }

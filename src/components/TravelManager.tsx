@@ -457,8 +457,8 @@ export const TravelManager: React.FC = () => {
                         <span style={{ padding: '2px 8px', borderRadius: 6, backgroundColor: activeInvoice.ai_status === 'processing' ? 'var(--brand-subtle)' : 'var(--bg-muted)', color: activeInvoice.ai_status === 'processing' ? 'var(--brand)' : 'var(--text-faint)', fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{activeInvoice.ai_status}</span>
                     </div>
                 </div>
-                <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
-                    <div style={{ flex: 1, backgroundColor: 'var(--bg-subtle)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', borderRight: '1px solid var(--border)', padding: 32, position: 'relative' }}>
+                <div className="custom-scrollbar" style={{ flex: 1, display: 'flex', flexWrap: 'wrap', overflowY: 'auto' }}>
+                    <div style={{ flex: '1 1 400px', backgroundColor: 'var(--bg-subtle)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', borderRight: '1px solid var(--border)', padding: 32, position: 'relative', minHeight: 400 }}>
                         {activeInvoice.file_path ? (
                             <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
                                 {!previewDataUrl ? (
@@ -495,7 +495,7 @@ export const TravelManager: React.FC = () => {
                     </div>
 
                     {/* Right: AI Panel */}
-                    <div className="custom-scrollbar" style={{ width: 440, flexShrink: 0, overflowY: 'auto', backgroundColor: 'var(--bg-overlay)', backdropFilter: 'blur(20px)', borderLeft: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ flex: '1 1 380px', minWidth: 320, maxWidth: 480, overflowY: 'auto', backgroundColor: 'var(--bg-overlay)', backdropFilter: 'blur(20px)', borderLeft: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column' }}>
                         <div style={{ padding: '18px 20px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'var(--bg-raised)', opacity: 0.95 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                 <Bot size={18} style={{ color: 'var(--purple)' }} />
@@ -692,9 +692,9 @@ export const TravelManager: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="custom-scrollbar" style={{ flex: 1, overflowY: 'auto', display: 'flex', gap: 24, padding: 24 }}>
+                <div className="custom-scrollbar" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexWrap: 'wrap', gap: 24, padding: 24, alignContent: 'flex-start' }}>
                     {/* Left Column: Trip info */}
-                    <div style={{ width: 360, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
+                    <div style={{ flex: '1 1 360px', maxWidth: 460, display: 'flex', flexDirection: 'column', gap: 20 }}>
                         {/* Beautiful Total Amount Card */}
                         <div style={{ padding: '24px 20px', borderRadius: 16, background: 'linear-gradient(135deg, var(--brand) 0%, #3b82f6 100%)', color: '#fff', display: 'flex', flexDirection: 'column', gap: 8, boxShadow: '0 8px 24px rgba(37,99,235,0.25)', position: 'relative', overflow: 'hidden' }}>
                             <div style={{ position: 'absolute', top: -20, right: -20, width: 100, height: 100, borderRadius: '50%', background: 'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%)' }} />
@@ -736,7 +736,7 @@ export const TravelManager: React.FC = () => {
                     </div>
 
                     {/* Right Column: Drag/Drop area & Invoices */}
-                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 20 }}>
+                    <div style={{ flex: '1 1 500px', minWidth: 320, display: 'flex', flexDirection: 'column', gap: 20 }}>
                         {/* Persistent Drag/drop zone that is always visible at the top */}
                         <div 
                             onClick={handleTripFileSelect}

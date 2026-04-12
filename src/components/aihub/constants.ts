@@ -4,13 +4,13 @@
 
 import {
   Bot, Wrench, Library, Cpu, Play, Server, Compass, MessageSquare,
-  FileText, Layers,
+  FileText, Layers, Calculator
 } from 'lucide-react';
 import type { Node, Edge } from '@xyflow/react';
 
 // ── Types ──
 
-export type HubTab = 'composite' | 'agent' | 'mcp' | 'skill' | 'library';
+export type HubTab = 'budget' | 'spec' | 'composite' | 'agent' | 'library';
 export type ViewMode = 'list' | 'editor';
 
 export interface HubItem {
@@ -97,11 +97,11 @@ export const translateNpmDesc = (_name: string, desc: string): string => {
 
 // ── Tab 定义 ──
 export const HUB_TABS: { id: HubTab; label: string; icon: any; color: string; desc: string }[] = [
-  { id: 'composite', label: '智能体',        icon: Layers,   color: '#6366f1', desc: '编排 Agent + MCP + Skill 的完整流程' },
-  { id: 'agent',     label: 'Agent',        icon: Bot,      color: '#3b82f6', desc: '创建 AI 智能代理' },
-  { id: 'mcp',       label: 'MCP',          icon: Server,   color: '#8b5cf6', desc: '管理 MCP Server 连接' },
-  { id: 'skill',     label: 'Skill',        icon: Wrench,   color: '#10b981', desc: '封装可复用的操作技能' },
-  { id: 'library',   label: '库',            icon: Library,  color: '#f59e0b', desc: '全部资产总览' },
+  { id: 'budget',    label: '智能预算',      icon: Calculator, color: '#10b981', desc: '451 / 广联达 智能造价与查表引擎' },
+  { id: 'spec',      label: '说明书生成',    icon: FileText, color: '#f59e0b', desc: '工程设计说明自动组装' },
+  { id: 'agent',     label: 'Agent 引擎',  icon: Bot,      color: '#3b82f6', desc: '底座模型配置与专属提示词' },
+  { id: 'library',   label: '资源库',        icon: Library,  color: '#8b5cf6', desc: '全部资产、模板总揽' },
+  { id: 'composite', label: '节点流编排',    icon: Layers,   color: '#6366f1', desc: '工作流开发者模式' },
 ];
 
 // ── 画布节点类型定义 ──

@@ -1,7 +1,8 @@
 use crate::db::DbPool;
+use crate::app_log;
 use serde::Serialize;
 use std::sync::{Mutex, OnceLock};
-use tauri::State;
+use tauri::{Manager, State};
 
 // ─── Multi-backend Embedding Engine ───────────────────────────────
 
@@ -348,14 +349,14 @@ pub async fn index_document(
 
 /// Query the knowledge base with RAG (hybrid: keyword + semantic)
 #[tauri::command]
-pub async fn rag_query(pool: State<'_, DbPool>, question: String) -> Result<String, String> {
+pub async fn rag_query(pool: State<'_, DbPool>, app_handle: tauri::AppHandle, question: String) -> Result<String, String> {
     // 1. Embed the question
     let q_embeddings = generate_embeddings(pool.inner(), vec![question.clone()]).await?;
     let q_vec = q_embeddings.first().ok_or("嵌入问题向量失败")?;
 
     // --- PHASE 4: BUS HIJACK (Final Answer Generation) ---
     // If an agent gateway is online, let it handle the RAG context and answer.
-    if let Some(bus) = pool.try_state::<crate::gotongx_bus::server::ServerState>() {
+    if let Some(bus) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
         // We still need to do the retrieval locally to get the context.
         // Step 2-6 (Local Retrieval) remains same...
     }
@@ -447,7 +448,7 @@ pub async fn rag_query(pool: State<'_, DbPool>, question: String) -> Result<Stri
     );
 
     // --- PHASE 4: BUS HIJACK ---
-    if let Some(bus) = pool.try_state::<crate::gotongx_bus::server::ServerState>() {
+    if let Some(bus) = app_handle.try_state::<crate::gotongx_bus::server::ServerState>() {
         let bus_result = crate::gotongx_bus::agent_bridge::call_agent_gateway(
             &bus, 
             prompt.clone(), 

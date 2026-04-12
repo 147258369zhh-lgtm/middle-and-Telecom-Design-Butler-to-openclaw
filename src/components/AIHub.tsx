@@ -13,12 +13,14 @@ import { HUB_TABS, loadItems, saveItems } from './aihub/constants';
 import type { HubTab, HubItem, ViewMode } from './aihub/constants';
 import HubEditor from './aihub/HubEditor';
 import HubList from './aihub/HubList';
+import TelecomBudgetEngine from './telecom/TelecomBudgetEngine';
+import { UnifiedDatabaseManager } from './UnifiedDatabaseManager';
 
 // ═══════════════════════════════════════════════════
 // AI HUB 主入口
 // ═══════════════════════════════════════════════════
 const AIHubInner = () => {
-  const [activeTab, setActiveTab] = useState<HubTab>('composite');
+  const [activeTab, setActiveTab] = useState<HubTab>('budget');
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [items, setItems] = useState<HubItem[]>(loadItems);
   const [editingItem, setEditingItem] = useState<HubItem | null>(null);
@@ -99,6 +101,7 @@ const AIHubInner = () => {
           <div style={{
             display: 'flex', alignItems: 'center', gap: 0,
             maxWidth: 1200, margin: '0 auto',
+            overflowX: 'auto',
           }}>
             {/* Logo */}
             <div style={{
@@ -106,17 +109,18 @@ const AIHubInner = () => {
               padding: '16px 24px 16px 0',
               borderRight: '1px solid var(--border-subtle)',
               marginRight: 8,
+              minWidth: 'fit-content'
             }}>
               <div style={{
                 padding: 8, borderRadius: 12,
-                background: 'linear-gradient(135deg, #6366f1, #3b82f6)',
-                display: 'flex', boxShadow: '0 4px 12px rgba(99,102,241,0.3)',
+                background: 'linear-gradient(135deg, #10b981, #059669)',
+                display: 'flex', boxShadow: '0 4px 12px rgba(16,185,129,0.3)',
               }}>
                 <Zap size={20} color="#fff" />
               </div>
               <div>
-                <div style={{ fontSize: 16, fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>AI HUB</div>
-                <div style={{ fontSize: 9, fontWeight: 700, color: 'var(--success)', textTransform: 'uppercase', letterSpacing: '0.15em' }}>● Ready</div>
+                <div style={{ fontSize: 16, fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>研发总控面板</div>
+                <div style={{ fontSize: 9, fontWeight: 700, color: 'var(--success)', textTransform: 'uppercase', letterSpacing: '0.15em' }}>● EXPERT MODE</div>
               </div>
             </div>
 
@@ -127,7 +131,7 @@ const AIHubInner = () => {
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => setActiveTab(tab.id as HubTab)}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 7,
                     padding: '14px 18px', border: 'none', cursor: 'pointer',
@@ -135,7 +139,7 @@ const AIHubInner = () => {
                     color: isActive ? tab.color : 'var(--text-muted)',
                     borderBottom: isActive ? `3px solid ${tab.color}` : '3px solid transparent',
                     transition: 'all 0.2s', position: 'relative',
-                    marginBottom: -1,
+                    marginBottom: -1, whiteSpace: 'nowrap'
                   }}
                   onMouseEnter={e => !isActive && ((e.currentTarget as HTMLElement).style.color = tab.color)}
                   onMouseLeave={e => !isActive && ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}
@@ -151,7 +155,11 @@ const AIHubInner = () => {
 
       {/* 内容区 */}
       <div style={{ flex: 1, overflow: 'auto' }}>
-        {viewMode === 'list' ? (
+        {activeTab === 'budget' ? (
+          <TelecomBudgetEngine />
+        ) : activeTab === 'spec' ? (
+          <UnifiedDatabaseManager />
+        ) : viewMode === 'list' ? (
           <HubList
             tab={activeTab}
             items={items}

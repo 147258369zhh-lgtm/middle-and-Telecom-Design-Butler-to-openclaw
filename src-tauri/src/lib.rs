@@ -118,9 +118,10 @@ pub fn run() {
                 handle.manage(mcp_manager);
             });
 
-            app_log!("APP", "Loading plugins: dialog, fs, log...");
+            app_log!("APP", "Loading plugins: dialog, fs, log, shell...");
             app.handle().plugin(tauri_plugin_dialog::init())?;
             app.handle().plugin(tauri_plugin_fs::init())?;
+            app.handle().plugin(tauri_plugin_shell::init())?;
 
             if cfg!(debug_assertions) {
                 app.handle().plugin(
@@ -148,6 +149,7 @@ pub fn run() {
             commands::list_survey_media,
             commands::list_templates,
             commands::create_template,
+            commands::update_template_structured,
             commands::delete_template,
             commands::list_common_info,
             commands::update_common_info,
@@ -174,6 +176,7 @@ pub fn run() {
             ai::fetch_ai_models,
             commands::run_browser_script,
             commands::rename_file,
+            commands::extract_pdf_sidecar,
             mcp::commands::mcp_connect_stdio,
             mcp::commands::mcp_list_tools,
             mcp::commands::mcp_call_internal_tool,

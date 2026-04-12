@@ -11,23 +11,6 @@ export const SettingsManager: React.FC = () => {
     const { templates } = useTemplateStore();
     const [settings, setSettings] = useState<{ key: string, value: string }[]>([]);
 
-    // ── 响应式缩放：窗口小于设计宽度时按比例缩小 ──
-    const containerRef = useRef<HTMLDivElement>(null);
-    const [scale, setScale] = useState(1);
-    const DESIGN_WIDTH = 1200; // 设计基准宽度
-
-    useEffect(() => {
-        const el = containerRef.current;
-        if (!el) return;
-        const observer = new ResizeObserver(entries => {
-            for (const entry of entries) {
-                const w = entry.contentRect.width;
-                setScale(w < DESIGN_WIDTH ? w / DESIGN_WIDTH : 1);
-            }
-        });
-        observer.observe(el);
-        return () => observer.disconnect();
-    }, []);
     const [aiConfigs, setAiConfigs] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [activeTab, setActiveTab] = useState<'system' | 'ai'>('system');
@@ -195,12 +178,12 @@ export const SettingsManager: React.FC = () => {
 
 
     return (
-        <div ref={containerRef} className="custom-scrollbar animate-in fade-in duration-500" style={{ flex: 1, overflowY: 'auto', backgroundColor: 'var(--bg-surface)', overflow: 'auto' }}>
+        <div className="custom-scrollbar animate-in fade-in duration-500" style={{ flex: 1, overflowY: 'auto', backgroundColor: 'var(--bg-surface)' }}>
         <div style={{
-            transform: scale < 1 ? `scale(${scale})` : undefined,
-            transformOrigin: 'top left',
-            width: scale < 1 ? `${100 / scale}%` : '100%',
+            width: '100%',
             padding: '28px clamp(16px, 3vw, 40px)',
+            maxWidth: 1600, // Optional constraint for ultra-wide screens
+            margin: '0 auto',
         }}>
             {/* Header */}
             <div style={{ marginBottom: 28, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -213,12 +196,13 @@ export const SettingsManager: React.FC = () => {
                 </div>
             </div>
 
-            {/* 三栏布局 */}
-            <div style={{ display: 'grid', gridTemplateColumns: activeTab === 'ai' ? '160px 1fr 380px' : '160px 1fr', gap: 24, alignItems: 'start' }}>
+            {/* 响应式灵活流式布局 */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
 
                 {/* ═══ 左栏：竖向导航 ═══ */}
                 <div style={{
-                    position: 'sticky', top: 20,
+                    flex: '0 0 160px',
+                    position: 'sticky', top: 20, zIndex: 10,
                     display: 'flex', flexDirection: 'column', gap: 4,
                     backgroundColor: 'var(--bg-raised)', borderRadius: 16,
                     border: '1px solid var(--border)', padding: 8,
@@ -247,7 +231,7 @@ export const SettingsManager: React.FC = () => {
                 </div>
 
                 {/* ═══ 中间：内容区 ═══ */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
+                <div style={{ flex: '1 1 360px', display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0, maxWidth: '100%' }}>
                 {activeTab === 'system' && (
                     <>
                         {/* Appearance */}
@@ -1256,7 +1240,7 @@ export const SettingsManager: React.FC = () => {
 
             {/* ═══ 右栏：Token 监控（仅 AI tab 显示） ═══ */}
             {activeTab === 'ai' && (
-                <div style={{ minWidth: 0, position: 'sticky', top: 20 }}>
+                <div style={{ flex: '0 1 380px', minWidth: 300, position: 'sticky', top: 20 }}>
                     <TokenMonitor />
                 </div>
             )}

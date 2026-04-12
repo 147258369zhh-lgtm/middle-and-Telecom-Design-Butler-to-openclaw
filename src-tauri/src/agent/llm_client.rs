@@ -12,7 +12,7 @@ use crate::app_log;
 pub struct LlmClient {
     client: reqwest::Client,
     config: LlmConfig,
-    pub bus_state: Option<tauri::State<'static, crate::gotongx_bus::server::ServerState>>,
+    pub bus_state: Option<crate::gotongx_bus::server::ServerState>,
 }
 
 impl LlmClient {
@@ -27,7 +27,7 @@ impl LlmClient {
     }
 
     /// Attach Bus State for middleware routing
-    pub fn with_bus(mut self, state: tauri::State<'static, crate::gotongx_bus::server::ServerState>) -> Self {
+    pub fn with_bus(mut self, state: crate::gotongx_bus::server::ServerState) -> Self {
         self.bus_state = Some(state);
         self
     }

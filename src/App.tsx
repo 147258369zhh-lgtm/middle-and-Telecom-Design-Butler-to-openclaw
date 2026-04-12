@@ -4,8 +4,7 @@ import { Sidebar } from "./components/Sidebar";
 import { ProjectCard } from "./components/ProjectCard";
 import { CreateProjectModal } from "./components/CreateProjectModal";
 import { ProjectWorkspace } from "./components/ProjectWorkspace";
-import { TemplateManager } from "./components/TemplateManager";
-import { CommonInfoManager } from "./components/CommonInfoManager";
+import { UnifiedDatabaseManager } from "./components/UnifiedDatabaseManager";
 import { SettingsManager } from "./components/SettingsManager";
 import { PluginManager } from "./components/PluginManager";
 import { useStore } from "./store/useStore";
@@ -393,8 +392,8 @@ function App() {
                 )}
               </div>
             </div>
-          ) : activeTab === "templates" ? (
-            <TemplateManager />
+          ) : activeTab === "unified_db" ? (
+            <UnifiedDatabaseManager />
           ) : activeTab === "aihub" ? (
             <Suspense
               fallback={
@@ -405,8 +404,6 @@ function App() {
             >
               <AIHub />
             </Suspense>
-          ) : activeTab === "common" ? (
-            <CommonInfoManager />
           ) : activeTab === "travel" ? (
             <TravelManager />
           ) : activeTab === "plugins" ? (
