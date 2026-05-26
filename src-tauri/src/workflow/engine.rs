@@ -336,17 +336,17 @@ impl WorkflowEngine {
         crate::app_log!("WORKFLOW", "  Bus routing skipped or failed, falling back to local AI chat...");
         
         let pool = app_handle.state::<crate::db::DbPool>();
-        let chat_req = crate::ai::ChatWithAiRequest {
+        let chat_req = crate::ai::ChatRequest {
             prompt: full_prompt,
             system_prompt: Some("你是一个工作流 Agent 节点，请根据上下文内容和指令完成任务。".into()),
             model_override: None,
-            history: None,
+            images: None,
             module: Some("workflow".into()),
         };
 
         let result = crate::ai::chat_with_ai(
-            app_handle.state::<crate::gotongx_bus::server::ServerState>(),
             pool,
+            app_handle.state::<crate::gotongx_bus::server::ServerState>(),
             chat_req
         ).await?;
 

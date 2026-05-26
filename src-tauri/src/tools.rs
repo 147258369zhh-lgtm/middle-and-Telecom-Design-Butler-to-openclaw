@@ -1,4 +1,4 @@
-// ═══════════════════════════════════════════════════════
+﻿// ═══════════════════════════════════════════════════════
 // Agent Tool Implementations — Real backend for all tools
 // ═══════════════════════════════════════════════════════
 
@@ -48,6 +48,11 @@ pub async fn execute_tool(tool_name: &str, args: Value) -> Result<Value, String>
         "pdf_read" => tool_pdf_read(&args),
         "pdf_generate" => Ok(json!({"error": "PDF generation requires template engine", "status": "unsupported"})),
         "doc_convert" => tool_doc_convert(&args),
+
+        // --- 💰 Budget / Cost ---
+        "budget_extract_materials" => tool_budget_extract_materials(&args),
+        "budget_fill_template" => tool_budget_fill_template(&args),
+        "budget_validate" => tool_budget_validate(&args),
 
         // --- 🌐 Web & Browser ---
         "browser_open" => tool_browser_open(&args),
@@ -909,3 +914,101 @@ fn tool_condition_check(args: &Value) -> Result<Value, String> {
 
     Ok(json!({"result": result, "left": left, "operator": op, "right": right}))
 }
+
+
+// ═══════════════════════════════════════════════════════
+// BUDGET / COST TOOLS — minimal executable pipeline
+// ═══════════════════════════════════════════════════════
+fn tool_budget_extract_materials(args: &Value) -> Result<Value, String> {
+    let path = arg_str(args, "path").or_else(|_| arg_str(args, "source_path"))?;
+    let sheet = arg_opt(args, "sheet").unwrap_or_default();
+    let max_rows = args.get("max_rows").and_then(|v| v.as_u64()).unwrap_or(300);
+    let excel_args = json!({ "path": path, "sheet": sheet, "max_rows": max_rows });
+    let raw = tool_excel_read(&excel_args)?;
+    let rows = raw.get("data").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+    let header_values = rows.first().and_then(|v| v.as_array()).cloned().unwrap_or_default();
+    let headers: Vec<String> = header_values.iter().map(cell_to_string).collect();
+    let find_col = |keys: &[&str]| -> Option<usize> {
+        headers.iter().position(|h| keys.iter().any(|k| h.to_lowercase().contains(&k.to_lowercase()) || h.contains(k)))
+    };
+    let name_idx = find_col(&["??", "??", "??", "??", "??"]);
+    let spec_idx = find_col(&["??", "??", "??"]);
+    let unit_idx = find_col(&["??"]);
+    let qty_idx = find_col(&["??", "???", "qty"]);
+    let price_idx = find_col(&["??", "??", "price"]);
+    let mut items = Vec::new();
+    let mut warnings = Vec::new();
+    for (idx, row) in rows.iter().skip(1).enumerate() {
+        let cells = row.as_array().cloned().unwrap_or_default();
+        let read = |pos: Option<usize>| -> String { pos.and_then(|i| cells.get(i)).map(cell_to_string).unwrap_or_default() };
+        let name = read(name_idx);
+        let quantity = read(qty_idx);
+        if name.trim().is_empty() && quantity.trim().is_empty() { continue; }
+        let unit_price = read(price_idx);
+        if unit_price.trim().is_empty() { warnings.push(format!("?{}?????", idx + 2)); }
+        items.push(json!({
+            "row": idx + 2,
+            "name": name,
+            "spec": read(spec_idx),
+            "unit": read(unit_idx),
+            "quantity": quantity,
+            "unit_price": unit_price,
+            "source_path": path,
+            "source_row": idx + 2
+        }));
+    }
+    Ok(json!({ "headers": headers, "items": items, "count": items.len(), "warnings": warnings }))
+}
+
+fn tool_budget_fill_template(args: &Value) -> Result<Value, String> {
+    let output_path = arg_str(args, "output_path")?;
+    let items = args.get("items").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+    let mut data = vec![json!(["??", "????", "??", "??", "??", "???", "??"] )];
+    for item in &items {
+        data.push(json!([
+            item.get("name").and_then(|v| v.as_str()).unwrap_or(""),
+            item.get("spec").and_then(|v| v.as_str()).unwrap_or(""),
+            item.get("unit").and_then(|v| v.as_str()).unwrap_or(""),
+            item.get("quantity").and_then(|v| v.as_str()).unwrap_or(""),
+            item.get("unit_price").and_then(|v| v.as_str()).unwrap_or(""),
+            item.get("source_row").map(|v| v.to_string()).unwrap_or_default(),
+            if item.get("unit_price").and_then(|v| v.as_str()).unwrap_or("").trim().is_empty() { "????????" } else { "" }
+        ]));
+    }
+    let write_args = json!({ "path": output_path, "data": data });
+    let result = tool_excel_write(&write_args)?;
+    Ok(json!({ "artifact": output_path, "rows": items.len(), "write_result": result }))
+}
+
+fn tool_budget_validate(args: &Value) -> Result<Value, String> {
+    let items = if let Some(items) = args.get("items").and_then(|v| v.as_array()) {
+        items.clone()
+    } else if let Ok(path) = arg_str(args, "path").or_else(|_| arg_str(args, "budget_path")) {
+        let extracted = tool_budget_extract_materials(&json!({ "path": path, "max_rows": args.get("max_rows").and_then(|v| v.as_u64()).unwrap_or(500) }))?;
+        extracted.get("items").and_then(|v| v.as_array()).cloned().unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+    let mut issues = Vec::new();
+    for item in &items {
+        let row = item.get("row").or_else(|| item.get("source_row")).map(|v| v.to_string()).unwrap_or_else(|| "??".into());
+        let name = item.get("name").and_then(|v| v.as_str()).unwrap_or("");
+        let quantity = item.get("quantity").and_then(|v| v.as_str()).unwrap_or("");
+        let price = item.get("unit_price").and_then(|v| v.as_str()).unwrap_or("");
+        if name.trim().is_empty() { issues.push(json!({"row": row, "level": "error", "message": "????"})); }
+        if quantity.trim().is_empty() { issues.push(json!({"row": row, "level": "warning", "message": "????/???"})); }
+        if price.trim().is_empty() { issues.push(json!({"row": row, "level": "warning", "message": "???????????"})); }
+    }
+    Ok(json!({ "ok": issues.iter().all(|i| i.get("level").and_then(|v| v.as_str()) != Some("error")), "count": items.len(), "issues": issues }))
+}
+
+fn cell_to_string(value: &Value) -> String {
+    match value {
+        Value::Null => String::new(),
+        Value::String(s) => s.clone(),
+        Value::Number(n) => n.to_string(),
+        Value::Bool(b) => b.to_string(),
+        other => other.to_string(),
+    }
+}
+

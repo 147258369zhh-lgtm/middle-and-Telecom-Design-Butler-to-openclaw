@@ -1,4 +1,4 @@
-mod agent;
+﻿mod agent;
 mod ai;
 mod automation;
 mod commands;
@@ -11,6 +11,7 @@ mod rag;
 pub mod tools;
 pub mod utils;
 mod token_usage;
+mod tool_center;
 mod workflow;
 pub mod gotongx_bus;
 
@@ -197,6 +198,9 @@ pub fn run() {
             rag::get_embedding_status,
             rag::init_embedding_model,
             rag::rebuild_all_indexes,
+            tool_center::tool_center_list,
+            tool_center::tool_center_call,
+            tool_center::tool_center_logs,
             convert_to_pdf,
             agent::agent_run,
             agent::agent_run_workflow,
@@ -308,3 +312,5 @@ async fn convert_to_pdf(input_path: String) -> Result<String, String> {
         Err(e) => Err(e.to_string()),
     }
 }
+
+

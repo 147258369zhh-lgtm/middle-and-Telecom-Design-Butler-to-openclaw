@@ -144,7 +144,7 @@ const EXPERT_PERSONAS = [
 ];
 
 export const AiChatSidebar: React.FC<AiChatSidebarProps> = ({ isOpen, onClose }) => {
-    const { activeProject, chatAttachments, addChatAttachment, clearChatAttachments, setChatAttachments } = useStore();
+    const { activeProject, setActiveProject, setProjects, chatAttachments, addChatAttachment, clearChatAttachments, setChatAttachments } = useStore();
     const [activePersonaId, setActivePersonaId] = useState('general');
     const activePersona = EXPERT_PERSONAS.find(p => p.id === activePersonaId) || EXPERT_PERSONAS[0];
     const [messages, setMessages] = useState<Message[]>([

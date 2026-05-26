@@ -167,10 +167,10 @@ async fn handle_socket(mut socket: WebSocket, state: ServerState) {
         }
     });
 
-    let state_clone = state.sessions.clone();
     let instance_clone = instance_id.clone();
     let lease_ms = manifest.lease_ttl_ms;
     let app_handle_clone = state.app_handle.clone();
+    let recv_state = state.clone();
     
     let mut recv_task = tokio::spawn(async move {
         let lease_duration = Duration::from_millis(lease_ms);
@@ -178,13 +178,13 @@ async fn handle_socket(mut socket: WebSocket, state: ServerState) {
             match timeout(lease_duration, receiver.next()).await {
                 Ok(Some(Ok(Message::Text(text)))) => {
                     // println!("📩 RECV [{}]: {}", instance_clone, text);
-                    if let Err(e) = super::router::dispatch_incoming_message(&text, &state, &instance_clone).await {
+                    if let Err(e) = super::router::dispatch_incoming_message(&text, &recv_state, &instance_clone).await {
                         println!("⚠️ Route Drop: {}", e);
                     }
                 },
                 Ok(Some(Ok(Message::Close(_)))) | Ok(None) => {
                     println!("🔌 OFFLINE: Node {} disconnected cleanly.", instance_clone);
-                    let db_offline = state.db.clone();
+                    let db_offline = recv_state.db.clone();
                     let inst = instance_clone.clone();
                     let app_h = app_handle_clone.clone();
                     tokio::spawn(async move {
@@ -199,7 +199,7 @@ async fn handle_socket(mut socket: WebSocket, state: ServerState) {
                 Ok(_) => {}, // Ignore binary or ping
                 Err(_) => {
                     println!("☠️ EXPIRED: Node {} failed heartbeat ttl {}ms! Evicting.", instance_clone, lease_ms);
-                    let db_expired = state.db.clone();
+                    let db_expired = recv_state.db.clone();
                     let inst = instance_clone.clone();
                     let app_h = app_handle_clone.clone();
                     tokio::spawn(async move {

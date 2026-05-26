@@ -1,6 +1,6 @@
 use super::types::*;
 use serde_json::{json, Value};
-use tauri::{AppHandle, Emitter};
+use tauri::{AppHandle, Emitter, State};
 use crate::app_log;
 
 // ═══════════════════════════════════════════════════════════════
@@ -12,7 +12,7 @@ use crate::app_log;
 pub struct LlmClient {
     client: reqwest::Client,
     config: LlmConfig,
-    pub bus_state: Option<tauri::State<'static, crate::gotongx_bus::server::ServerState>>,
+    pub bus_state: Option<crate::gotongx_bus::server::ServerState>,
 }
 
 impl LlmClient {
@@ -27,8 +27,8 @@ impl LlmClient {
     }
 
     /// Attach Bus State for middleware routing
-    pub fn with_bus(mut self, state: tauri::State<'static, crate::gotongx_bus::server::ServerState>) -> Self {
-        self.bus_state = Some(state);
+    pub fn with_bus(mut self, state: State<'_, crate::gotongx_bus::server::ServerState>) -> Self {
+        self.bus_state = Some(state.inner().clone());
         self
     }
 
@@ -148,7 +148,7 @@ impl LlmClient {
                 .and_then(|m| if m["role"] == "system" { m["content"].as_str() } else { None });
 
             let bus_result = crate::gotongx_bus::agent_bridge::call_agent_gateway(
-                bus, 
+                bus,
                 prompt, 
                 system.map(|s| s.to_string()), 
                 self.config.model_name.clone().into()

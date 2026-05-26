@@ -131,7 +131,7 @@ interface BuiltinTool {
   name: string;
   label: string;
   description: string;
-  category: 'file' | 'system' | 'project' | 'browser' | 'mcp';
+  category: 'file' | 'system' | 'project' | 'browser' | 'mcp' | 'office' | 'document' | 'ai' | 'template' | 'info' | 'survey' | 'automation';
 }
 
 const BUILTIN_TOOLS: BuiltinTool[] = [
@@ -1379,7 +1379,7 @@ const AgentEditor = ({ agent, onBack, onSave, installedSkills }: { agent: AgentC
                       disabled={isAgentRunning}
                       className="flex-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue-500 transition-colors disabled:opacity-50"
                     />
-                    <button onClick={handleTestChat} disabled={isAgentRunning} className="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-xs font-bold flex items-center gap-1.5">
+                    <button onClick={() => handleTestChat()} disabled={isAgentRunning} className="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-xs font-bold flex items-center gap-1.5">
                       <Send size={12} /> 发送
                     </button>
                   </div>

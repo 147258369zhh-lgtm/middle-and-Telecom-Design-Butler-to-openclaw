@@ -6,7 +6,7 @@
 import { useState, useEffect } from 'react';
 import {
   Library, Cpu, Plus, Search, Play, Edit3,
-  Trash2, Package, Globe, Download, Loader2,
+  Trash2, Package, Globe, Download, Loader2, Copy,
 } from 'lucide-react';
 import { invoke } from '@tauri-apps/api/core';
 import {
@@ -16,9 +16,10 @@ import type { HubTab, HubItem } from './constants';
 // ═══════════════════════════════════════════════════
 // 列表视图组件
 // ═══════════════════════════════════════════════════
-const HubList = ({ tab, items, onEdit, onNew, onDelete, onRun }: {
+const HubList = ({ tab, items, onEdit, onNew, onDelete, onRun, onCopy, onExport }: {
   tab: HubTab; items: HubItem[]; onEdit: (item: HubItem) => void;
   onNew: () => void; onDelete: (id: string) => void; onRun: (item: HubItem) => void;
+  onCopy?: (item: HubItem) => void; onExport?: (item: HubItem) => void;
 }) => {
   const tabConfig = HUB_TABS.find(t => t.id === tab)!;
   const [searchQuery, setSearchQuery] = useState('');
@@ -542,6 +543,8 @@ const HubList = ({ tab, items, onEdit, onNew, onDelete, onRun }: {
         <div style={{ display: 'flex', gap: 6 }}>
           <button onClick={() => onRun(item)} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5, padding: '7px 0', borderRadius: 9, border: 'none', cursor: 'pointer', background: typeConfig?.color, color: '#fff', fontSize: 11, fontWeight: 700 }}><Play size={11} /> 运行</button>
           <button onClick={() => onEdit(item)} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5, padding: '7px 0', borderRadius: 9, border: '1px solid var(--border)', background: 'var(--bg-raised)', color: 'var(--text-secondary)', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}><Edit3 size={11} /> 编辑</button>
+          {onCopy && <button title="Copy" onClick={() => onCopy(item)} style={{ padding: '7px 8px', borderRadius: 9, border: '1px solid var(--border)', background: 'var(--bg-raised)', color: 'var(--text-secondary)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}><Copy size={11} /></button>}
+          {onExport && <button title="Export" onClick={() => onExport(item)} style={{ padding: '7px 8px', borderRadius: 9, border: '1px solid var(--border)', background: 'var(--bg-raised)', color: 'var(--text-secondary)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}><Download size={11} /></button>}
           <button onClick={() => onDelete(item.id)} style={{ padding: '7px 8px', borderRadius: 9, border: '1px solid var(--danger-subtle)', background: 'var(--danger-subtle)', color: 'var(--danger)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}><Trash2 size={11} /></button>
         </div>
       </div>

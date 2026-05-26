@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+﻿import { useState, useEffect, useMemo, useCallback } from "react";
 import { startGotongxBridge } from "./gotongx-sdk/client";
 import { Sidebar } from "./components/Sidebar";
 import { ProjectCard } from "./components/ProjectCard";
@@ -18,6 +18,7 @@ import { TravelManager } from "./components/TravelManager";
 import { GridOverlay } from "./components/GridOverlay";
 import { Suspense, lazy } from "react";
 import { GotongxDashboard } from "./components/gotongx/GotongxDashboard";
+import ToolCenter from "./components/ToolCenter";
 
 const AIHub = lazy(() => import("./components/AIHub"));
 
@@ -411,6 +412,8 @@ function App() {
             <TravelManager />
           ) : activeTab === "plugins" ? (
             <PluginManager />
+          ) : activeTab === "tools" ? (
+            <ToolCenter />
           ) : activeTab === "settings" ? (
             <SettingsManager />
           ) : activeTab === "gotongx" ? (
@@ -500,3 +503,6 @@ function App() {
 }
 
 export default App;
+
+
+

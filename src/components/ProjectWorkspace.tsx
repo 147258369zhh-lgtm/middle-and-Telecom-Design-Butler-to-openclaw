@@ -161,7 +161,8 @@ export const ProjectWorkspace: React.FC = () => {
         workbook.eachSheet(sheet => {
             chunks.push(`Sheet: ${sheet.name}`);
             sheet.eachRow((row, rowNumber) => {
-                const rowText = row.values
+                const rowValues = Array.isArray(row.values) ? row.values : [];
+                const rowText = rowValues
                     .map(v => (typeof v === 'object' && v && 'text' in v ? (v as any).text : v))
                     .filter(v => v !== null && v !== undefined && String(v).trim() !== '')
                     .map(v => String(v).trim())

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { NodeStatus, ConfirmationMode, TaskStatus, EventScope } from '../types/gotongx-protocol';
+import { NodeStatus, ConfirmationMode, EventScope } from '../types/gotongx-protocol';
 
 // ==========================================
 // 1. App Manifest & Registration
@@ -9,8 +9,8 @@ export const AppManifestSchema = z.object({
   instance_id: z.string().min(1, "instance_id is mandatory"),
   instance_label: z.string().optional(),
   node_type: z.string().min(1, "node_type is required explicitly (e.g., native_host)"),
-  status: z.nativeEnum(NodeStatus, { 
-    errorMap: () => ({ message: "Provided status violates the NodeStatus Enum bounds." }) 
+  status: z.nativeEnum(NodeStatus, {
+    error: "Provided status violates the NodeStatus Enum bounds.",
   }),
   protocol_version: z.string(),
   sdk_version: z.string().optional(),
@@ -24,8 +24,8 @@ export const AppManifestSchema = z.object({
 export const ActionSchemaSchema = z.object({
   action_name: z.string().min(1),
   description: z.string().min(1),
-  input_schema: z.record(z.any()),
-  output_schema: z.record(z.any()),
+  input_schema: z.record(z.string(), z.any()),
+  output_schema: z.record(z.string(), z.any()),
   risk_level: z.enum(['low', 'medium', 'high', 'critical']),
   confirmation_mode: z.nativeEnum(ConfirmationMode),
   supports_cancel: z.boolean(),
@@ -43,7 +43,7 @@ export const EventSchemaSchema = z.object({
   source_app: z.string().min(1),
   timestamp: z.number().int().positive(),
   trace_id: z.string().optional(),
-  payload: z.record(z.any()),
+  payload: z.record(z.string(), z.any()),
 });
 
 // ==========================================

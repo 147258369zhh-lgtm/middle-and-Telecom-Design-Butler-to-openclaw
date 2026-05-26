@@ -56,6 +56,17 @@ pub async fn create_project(
         .await
         .map_err(|e| e.to_string())?;
 
+    let project = Project {
+        id: id.clone(),
+        name,
+        number,
+        city,
+        project_type,
+        created_at: chrono::Local::now().to_rfc3339(),
+        path: path_str,
+        remarks,
+        last_opened_at: None,
+        stage: "新建".to_string(),
         summary: None,
         ai_profile: None,
     };

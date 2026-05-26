@@ -1,5 +1,5 @@
-import React from 'react';
-import { FolderKanban, FileText, Settings, Database, ChevronLeft, ChevronRight, PlaneTakeoff, Zap, Puzzle, Network } from 'lucide-react';
+﻿import React from 'react';
+import { FolderKanban, FileText, Settings, Database, ChevronLeft, ChevronRight, PlaneTakeoff, Zap, Puzzle, Network, Wrench } from 'lucide-react';
 
 interface SidebarProps {
     activeTab: string;
@@ -14,6 +14,7 @@ const navItems = [
     { id: 'travel', label: '差旅管理', icon: PlaneTakeoff },
     { id: 'common', label: '通用信息', icon: Database },
     { id: 'plugins', label: '插件管理', icon: Puzzle },
+    { id: 'tools', label: '工具中心', icon: Wrench },
     { id: 'gotongx', label: '核心拓扑', icon: Network },
     { id: 'settings', label: '系统设置', icon: Settings },
 ];
@@ -118,3 +119,4 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
         </div>
     );
 };
+

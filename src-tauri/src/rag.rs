@@ -1,4 +1,6 @@
 use crate::db::DbPool;
+use crate::app_log;
+use crate::gotongx_bus::server::ServerState;
 use serde::Serialize;
 use std::sync::{Mutex, OnceLock};
 use tauri::State;
@@ -348,17 +350,14 @@ pub async fn index_document(
 
 /// Query the knowledge base with RAG (hybrid: keyword + semantic)
 #[tauri::command]
-pub async fn rag_query(pool: State<'_, DbPool>, question: String) -> Result<String, String> {
+pub async fn rag_query(
+    pool: State<'_, DbPool>,
+    bus_state: State<'_, ServerState>,
+    question: String,
+) -> Result<String, String> {
     // 1. Embed the question
     let q_embeddings = generate_embeddings(pool.inner(), vec![question.clone()]).await?;
     let q_vec = q_embeddings.first().ok_or("嵌入问题向量失败")?;
-
-    // --- PHASE 4: BUS HIJACK (Final Answer Generation) ---
-    // If an agent gateway is online, let it handle the RAG context and answer.
-    if let Some(bus) = pool.try_state::<crate::gotongx_bus::server::ServerState>() {
-        // We still need to do the retrieval locally to get the context.
-        // Step 2-6 (Local Retrieval) remains same...
-    }
 
     // 2. Load all chunks from DB
     let rows: Vec<(String, String, Vec<u8>)> = sqlx::query_as(
@@ -447,9 +446,9 @@ pub async fn rag_query(pool: State<'_, DbPool>, question: String) -> Result<Stri
     );
 
     // --- PHASE 4: BUS HIJACK ---
-    if let Some(bus) = pool.try_state::<crate::gotongx_bus::server::ServerState>() {
+    {
         let bus_result = crate::gotongx_bus::agent_bridge::call_agent_gateway(
-            &bus, 
+            &bus_state, 
             prompt.clone(), 
             Some("你是一个专业的知识库问答助手。请基于提供的文档片段准确回答用户的问题。回答要简洁、准确、有条理。".into()), 
             None

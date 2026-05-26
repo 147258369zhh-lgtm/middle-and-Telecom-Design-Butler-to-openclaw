@@ -32,7 +32,7 @@ pub mod template_matcher;
 pub mod constraint_extractor;
 
 use types::*;
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 use crate::app_log;
 use crate::db::DbPool;
 
